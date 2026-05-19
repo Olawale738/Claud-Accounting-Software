@@ -1,0 +1,6 @@
+{% extends "finreports/base.html" %}{% block title %}Project Accounting{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128736; Project Accounting</h2>
+<div class="scroll"><table class="data"><tr><th>Project</th><th class="r">Contract Value</th><th class="r">% Complete</th></tr>
+{% for p in projects %}<tr><td>{{ p.name }}</td><td class="r">{{ p.value }}</td><td class="r">{{ p.pct }}%</td></tr>{% endfor %}
+{% if not projects %}<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:20px">No projects.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

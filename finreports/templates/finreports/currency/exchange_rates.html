@@ -1,0 +1,12 @@
+{% extends "finreports/base.html" %}{% block title %}Exchange Rates{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128178; Exchange Rates</h2>
+{% if rates %}<div class="scroll"><table class="data"><tr><th>From</th><th>To</th><th class="r">Rate</th><th>Date</th></tr>
+{% for r in rates %}<tr><td>{{ r.from }}</td><td>{{ r.to }}</td><td class="r">{{ r.rate }}</td><td>{{ r.date }}</td></tr>{% endfor %}
+</table></div>{% else %}<div class="empty-state"><p>No rates recorded.</p></div>{% endif %}
+<h3 style="margin-top:20px;font-size:.9rem;color:var(--brand)">Add Exchange Rate</h3>
+<form method="post" action="/finreports/currency/new/">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>From</label><select name="from_currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div><div class="form-group"><label>To</label><select name="to_currency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div></div>
+<div class="form-row"><div class="form-group"><label>Rate *</label><input type="number" name="rate" step="0.000001" required></div><div class="form-group"><label>Date *</label><input type="date" name="rate_date" required></div></div>
+<button class="btn btn-success" type="submit">Add Rate</button></form>
+</div>{% endblock %}

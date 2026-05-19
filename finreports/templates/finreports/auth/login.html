@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Aetheryon — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#0b1e33,#1d8348);height:100vh;display:flex;align-items:center;justify-content:center}
+.login-box{background:#fff;border-radius:12px;padding:40px 36px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.logo{width:48px;height:48px;background:#1d8348;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:18px;margin:0 auto 16px}
+h1{text-align:center;font-size:1.3rem;color:#0b1e33;margin-bottom:4px}
+.sub{text-align:center;color:#7a8a9e;font-size:.82rem;margin-bottom:24px}
+label{display:block;font-size:.8rem;font-weight:500;color:#444;margin-bottom:4px}
+input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:.88rem;margin-bottom:14px;outline:none;font-family:inherit}
+input:focus{border-color:#1d8348;box-shadow:0 0 0 2px rgba(29,131,72,.1)}
+.btn{width:100%;padding:12px;background:#1d8348;color:#fff;border:none;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#27ae60}
+.error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 12px;border-radius:6px;font-size:.8rem;margin-bottom:14px}
+.roles{margin-top:20px;padding-top:16px;border-top:1px solid #eee}
+.roles h3{font-size:.75rem;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.role-row{display:flex;justify-content:space-between;font-size:.78rem;padding:3px 0;color:#555}
+.role-row span:first-child{font-weight:500}
+</style></head><body>
+<div class="login-box">
+<div class="logo">AE</div>
+<h1>Aetheryon</h1>
+<p class="sub">IFRS-Compliant Accounting Software</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+<label>Username</label><input type="text" name="username" autofocus required>
+<label>Password</label><input type="password" name="password" required>
+<button class="btn" type="submit">Sign In</button>
+</form>
+<div class="roles"><h3>Default Credentials</h3>
+<div class="role-row"><span>Admin</span><span>admin / Admin@Ocean1</span></div>
+<div class="role-row"><span>Manager</span><span>manager / Manager@Ocean1</span></div>
+<div class="role-row"><span>Worker</span><span>worker / Worker@Ocean1</span></div>
+</div></div></body></html>

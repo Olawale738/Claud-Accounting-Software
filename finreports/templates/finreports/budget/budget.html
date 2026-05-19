@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}Budget vs Actual{% endblock %}
+{% block content %}<div class="card">
+<div class="rpt-header"><h2>Budget vs Actual Analysis</h2><p>{{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/data/budget/" class="btn btn-success btn-sm">+ Add Budget Line</a></div>
+<div class="scroll"><table class="data">
+<tr><th>GL #</th><th>Account</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">Variance</th><th>Status</th></tr>
+{% for r in budget_rows %}<tr><td>{{ r.gl }}</td><td>{{ r.name }}</td><td class="r">{{ r.budget }}</td><td class="r">{{ r.actual }}</td><td class="r">{{ r.variance }}</td><td><span class="badge {% if r.favourable %}fav{% else %}adv{% endif %}">{% if r.favourable %}Favourable{% else %}Adverse{% endif %}</span></td></tr>{% endfor %}
+{% if not budget_rows %}<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">No budget items. <a href="/finreports/data/budget/">Add budget lines</a> to start tracking.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

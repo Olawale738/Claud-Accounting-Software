@@ -1,0 +1,10 @@
+{% extends "finreports/base.html" %}{% block title %}Chart of Accounts{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128209; Chart of Accounts</h2>
+{% if is_admin %}<form method="post" action="/finreports/coa/new/" style="display:flex;gap:6px;align-items:end">{% csrf_token %}
+<input type="number" name="gl_number" placeholder="GL #" required style="width:100px"><input type="text" name="gl_name" placeholder="Account Name" required style="width:200px">
+<input type="number" name="coacat_id" placeholder="Cat" required style="width:60px"><input type="number" name="sub_coacat_id" placeholder="Sub" required style="width:60px">
+<input type="number" name="bs_pl_index" value="1" style="width:60px">
+<button class="btn btn-sm btn-success" type="submit">Add</button></form>{% endif %}</div>
+<div class="scroll"><table class="data"><tr><th>GL #</th><th>Account Name</th><th>Category</th><th>Sub-Category</th></tr>
+{% for a in accounts %}<tr><td><a href="/finreports/gl/{{ a.gl }}/">{{ a.gl }}</a></td><td>{{ a.name }}</td><td>{{ a.cat }}</td><td>{{ a.sub }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

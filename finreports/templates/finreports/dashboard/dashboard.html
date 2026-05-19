@@ -1,0 +1,17 @@
+{% extends "finreports/base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128202; Dashboard</h2>
+<div class="date-filter"><form method="get"><label>From</label><input type="date" name="start" value="{{ start }}"><label>To</label><input type="date" name="end" value="{{ end }}"><button class="btn btn-sm" type="submit">Apply</button></form></div>
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Total Revenue</div><div class="value">{{ revenue|default:"—" }}</div></div>
+  <div class="kpi"><div class="label">Cash Receipts</div><div class="value">{{ receipts|default:"—" }}</div></div>
+  <div class="kpi"><div class="label">Customers</div><div class="value">{{ customers|default:0 }}</div></div>
+  <div class="kpi"><div class="label">Invoices</div><div class="value">{{ invoices|default:0 }}</div></div>
+  <div class="kpi"><div class="label">Employees</div><div class="value">{{ employees|default:0 }}</div></div>
+  <div class="kpi"><div class="label">AP Outstanding</div><div class="value">{{ ap_total|default:"—" }}</div></div>
+  <div class="kpi"><div class="label">Sales Orders</div><div class="value">{{ orders|default:0 }}</div></div>
+  <div class="kpi"><div class="label">Collection Rate</div><div class="value">{{ collection|default:"—" }}</div></div>
+</div>
+<div class="card"><p style="color:var(--muted);font-size:.78rem">All amounts displayed in <strong>{{ currency_symbol }} ({{ active_currency }})</strong>. Use the toggle in the header to switch between ₦ NGN and $ USD.</p></div>
+{% endblock %}

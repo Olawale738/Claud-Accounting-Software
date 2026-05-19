@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Aetheryon Accounting Software{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0b1e33; --brand2:#142d4c; --accent:#1d8348; --accent2:#27ae60;
+      --gold:#d4a843; --surface:#f7f8fa; --card:#fff; --text:#222; --muted:#7a8a9e;
+      --red:#c0392b; --blue:#2471a3; --border:#e3e7ed; --radius:6px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',system-ui,sans-serif;background:var(--surface);color:var(--text);font-size:.86rem}
+    a{color:var(--brand);text-decoration:none}a:hover{color:var(--accent)}
+
+    /* ── Header ── */
+    header{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between}
+    .hdr-brand{display:flex;align-items:center;gap:10px}
+    .hdr-logo{width:34px;height:34px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px}
+    .hdr-title{font-size:13px;font-weight:600;letter-spacing:.3px}
+    .hdr-sub{font-size:9px;color:#8aa4be;margin-top:1px}
+    .hdr-search{flex:1;max-width:300px;margin:0 16px}
+    .hdr-search form{display:flex;background:rgba(255,255,255,.1);border-radius:var(--radius);overflow:hidden}
+    .hdr-search input{background:transparent;border:none;padding:7px 12px;color:#fff;font-size:.8rem;outline:none;flex:1;min-width:0}
+    .hdr-search input::placeholder{color:rgba(255,255,255,.45)}
+    .hdr-search button{background:transparent;border:none;padding:7px 10px;color:rgba(255,255,255,.6);cursor:pointer}
+    .hdr-right{display:flex;align-items:center;gap:10px}
+
+    /* ── Currency Switcher ── */
+    .curr-switch{display:flex;align-items:center;background:rgba(255,255,255,.1);border-radius:20px;padding:2px;gap:0}
+    .curr-btn{padding:4px 10px;border-radius:18px;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.6);transition:all .15s}
+    .curr-btn.active{background:var(--accent);color:#fff}
+    .curr-btn:hover:not(.active){color:#fff}
+
+    .user-chip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border-radius:20px;padding:3px 10px 3px 3px}
+    .user-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+    .av-admin{background:var(--red);color:#fff}.av-manager{background:var(--blue);color:#fff}.av-worker{background:var(--accent);color:#fff}
+    .u-name{font-size:11px;font-weight:500;color:#fff}.u-role{font-size:9px;color:#8aa4be}
+    .logout-btn{font-size:10px;color:#8aa4be;padding:4px 9px;border:1px solid rgba(255,255,255,.18);border-radius:4px}
+    .logout-btn:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+
+    /* ── DROPDOWN NAV ── */
+    nav.topnav{background:var(--brand2);display:flex;align-items:stretch;padding:0 8px;border-bottom:1px solid rgba(0,0,0,.3);position:relative;z-index:100}
+    .nav-item{position:relative;display:flex;align-items:center}
+    .nav-link{color:#b0c9df;font-size:.76rem;padding:10px 12px;display:flex;align-items:center;gap:4px;white-space:nowrap;border-bottom:2px solid transparent;transition:all .12s;cursor:pointer}
+    .nav-link:hover{color:#fff;background:rgba(255,255,255,.06);border-bottom-color:var(--accent);text-decoration:none}
+    .nav-link.active{color:#fff;border-bottom-color:var(--accent);background:rgba(255,255,255,.07)}
+    .nav-link .arrow{font-size:8px;margin-left:2px;transition:transform .15s}
+    .nav-item:hover .arrow{transform:rotate(180deg)}
+    .nav-sep{border-left:1px solid rgba(255,255,255,.1);margin:8px 3px}
+    .nav-link.locked{color:#3d5670;cursor:not-allowed}
+    .nav-link.entry{color:#6ee7b7}.nav-link.entry:hover{border-bottom-color:#6ee7b7;background:rgba(110,231,183,.06)}
+    .nav-link.admin-link{color:#fca5a5}.nav-link.admin-link:hover{border-bottom-color:#fca5a5;background:rgba(252,165,165,.06)}
+    .nav-link.enterprise{color:var(--gold)}.nav-link.enterprise:hover{border-bottom-color:var(--gold);background:rgba(212,168,67,.06)}
+
+    /* ── Dropdown Panel ── */
+    .dropdown{position:absolute;top:100%;left:0;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:210px;padding:6px 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:all .15s}
+    .nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+    .dd-header{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 16px 4px;font-weight:600}
+    .dd-link{display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:.8rem;color:var(--text);transition:background .1s}
+    .dd-link:hover{background:var(--surface);color:var(--accent);text-decoration:none}
+    .dd-link .dd-icon{width:22px;text-align:center;font-size:14px}
+    .dd-divider{height:1px;background:var(--border);margin:4px 12px}
+
+    /* ── Page ── */
+    .page{max-width:1180px;margin:20px auto;padding:0 16px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.06);padding:22px 26px;margin-bottom:16px}
+    .rpt-header{text-align:center;margin-bottom:16px;border-bottom:2px solid var(--brand);padding-bottom:12px}
+    .rpt-header h2{font-size:1rem;font-weight:700;color:var(--brand)}.rpt-header p{color:var(--muted);font-size:.74rem;margin-top:3px}
+
+    /* ── Tables ── */
+    table.data{width:100%;border-collapse:collapse;font-size:.8rem}
+    table.data th{background:var(--brand);color:#fff;padding:8px 10px;text-align:left;font-weight:500;position:sticky;top:0;z-index:1}
+    table.data th.r,table.data td.r{text-align:right}
+    table.data td{padding:6px 10px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+    table.data tr:hover td{background:#f5f8fb}
+    table.data tr.total td{font-weight:700;background:#eaf0f6;border-top:2px solid var(--brand)}
+    table.data tr.section td{font-weight:600;background:#dde6ef;color:var(--brand);padding:8px 10px}
+    table.data a{color:var(--brand);font-weight:500}table.data a:hover{color:var(--red)}
+
+    /* ── KPIs ── */
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:3px solid var(--accent);transition:box-shadow .15s}
+    .kpi:hover{box-shadow:0 4px 12px rgba(0,0,0,.1)}
+    .kpi .label{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+    .kpi .value{font-size:1.3rem;font-weight:700;color:var(--brand)}.kpi .sub{font-size:.66rem;color:#999;margin-top:2px}
+
+    /* ── Badges ── */
+    .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:500}
+    .badge.fav{background:#d4edda;color:#155724}.badge.adv{background:#f8d7da;color:#721c24}
+    .badge.paid{background:#d4edda;color:#155724}.badge.unpaid{background:#fff3cd;color:#856404}.badge.overdue{background:#f8d7da;color:#721c24}
+    .badge.draft{background:#e2e8f0;color:#475569}
+    .badge.admin{background:#fde8e8;color:#9b1c1c}.badge.manager{background:#dbeafe;color:#1e40af}.badge.worker{background:#d1fae5;color:#065f46}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--brand);color:#fff;border:none;border-radius:var(--radius);font-size:.8rem;cursor:pointer;text-decoration:none;transition:background .15s;font-family:inherit}
+    .btn:hover{background:var(--brand2);color:#fff;text-decoration:none}
+    .btn-sm{padding:4px 10px;font-size:.74rem}
+    .btn-danger{background:var(--red)}.btn-danger:hover{background:#e74c3c}
+    .btn-success{background:var(--accent)}.btn-success:hover{background:var(--accent2)}
+    .btn-warning{background:#d97706}.btn-warning:hover{background:#f59e0b}
+    .btn-outline{background:transparent;color:var(--brand);border:1px solid var(--brand)}.btn-outline:hover{background:var(--brand);color:#fff}
+    .btn-pdf{background:var(--red)}.btn-pdf:hover{background:#e74c3c}
+
+    /* ── Forms ── */
+    label{display:block;font-size:.78rem;font-weight:500;color:#444;margin-bottom:4px}
+    input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{
+      width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);font-size:.82rem;outline:none;transition:border-color .15s;font-family:inherit}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(29,131,72,.08)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+    .form-group{margin-bottom:12px}
+    .page-actions{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+    .date-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .date-filter label{margin:0;white-space:nowrap}.date-filter input{width:130px}
+
+    /* ── Alerts ── */
+    .error-box{background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:var(--radius);color:#991b1b;margin:8px 0;font-size:.82rem}
+    .success-msg{background:#d1fae5;border:1px solid #a7f3d0;padding:10px 14px;border-radius:var(--radius);color:#065f46;margin:8px 0;font-size:.82rem}
+    .warn-box{background:#fffbeb;border:1px solid #fcd34d;padding:10px 14px;border-radius:var(--radius);color:#92400e;font-size:.78rem}
+    .info-box{background:#eff6ff;border:1px solid #bfdbfe;padding:10px 14px;border-radius:var(--radius);color:#1e40af;font-size:.78rem}
+
+    /* ── Misc ── */
+    .scroll{overflow-x:auto}.ifrs-note{margin-top:14px;font-size:.66rem;color:#999;border-top:1px solid #eee;padding-top:10px;line-height:1.5}
+    .breadcrumb{font-size:.74rem;color:#888;margin-bottom:10px}.breadcrumb a{color:var(--brand)}.breadcrumb span{margin:0 5px;color:#ccc}
+    .tag{display:inline-block;background:#e8f0fb;color:var(--brand);padding:1px 6px;border-radius:3px;font-size:.68rem}
+    .currency-tag{font-family:'JetBrains Mono',monospace;font-weight:500}
+    .empty-state{text-align:center;padding:40px 20px;color:var(--muted)}.empty-state .emoji{font-size:2rem;margin-bottom:8px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+    @media(max-width:768px){.grid-2,.grid-3,.form-row{grid-template-columns:1fr}}
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header>
+  <div class="hdr-brand">
+    <div class="hdr-logo">AE</div>
+    <div>
+      <div class="hdr-title">Aetheryon</div>
+      <div class="hdr-sub">IFRS Financial Management &bull; v3.0</div>
+    </div>
+  </div>
+  {% if user.is_authenticated %}
+  <div class="hdr-search">
+    <form action="/finreports/search/" method="get">
+      <input type="text" name="q" placeholder="Search customers, invoices, GL..." value="{{ request.GET.q|default:'' }}">
+      <button type="submit">&#128269;</button>
+    </form>
+  </div>
+  <div class="hdr-right">
+    <!-- Currency Switcher -->
+    <div class="curr-switch">
+      <button class="curr-btn {% if active_currency == 'NGN' or not active_currency %}active{% endif %}" onclick="switchCurrency('NGN')">&#x20a6; NGN</button>
+      <button class="curr-btn {% if active_currency == 'USD' %}active{% endif %}" onclick="switchCurrency('USD')">$ USD</button>
+      <button class="curr-btn {% if active_currency == 'GBP' %}active{% endif %}" onclick="switchCurrency('GBP')">£ GBP</button>
+    </div>
+    <div class="user-chip">
+      <div class="user-avatar {% if is_admin %}av-admin{% elif is_manager %}av-manager{% else %}av-worker{% endif %}">{{ user.username|slice:":2"|upper }}</div>
+      <div><div class="u-name">{{ user.get_full_name|default:user.username }}</div><div class="u-role">{{ user_role }}</div></div>
+    </div>
+    <a href="/finreports/logout/" class="logout-btn">Sign Out</a>
+  </div>
+  {% endif %}
+</header>
+
+{% if user.is_authenticated %}
+<nav class="topnav">
+  <div class="nav-item"><a href="/finreports/" class="nav-link {% if request.path == '/finreports/' %}active{% endif %}">&#127968; Home</a></div>
+  <div class="nav-item"><a href="/finreports/dashboard/" class="nav-link {% if 'dashboard' in request.path %}active{% endif %}">Dashboard</a></div>
+  <div class="nav-sep"></div>
+
+  <!-- ── FINANCIAL REPORTS DROPDOWN ── -->
+  {% if is_admin or is_manager %}
+  <div class="nav-item">
+    <span class="nav-link {% if 'balancesheet' in request.path or '/pl/' in request.path or 'cashflow' in request.path or 'trialbalance' in request.path or 'generalledger' in request.path or 'notes' in request.path %}active{% endif %}">&#128202; Reports <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <div class="dd-header">IFRS Financial Statements</div>
+      <a href="/finreports/balancesheet/" class="dd-link"><span class="dd-icon">&#128196;</span> Statement of Fin. Position</a>
+      <a href="/finreports/pl/" class="dd-link"><span class="dd-icon">&#128200;</span> Profit &amp; Loss</a>
+      <a href="/finreports/cashflow/" class="dd-link"><span class="dd-icon">&#128176;</span> Cash Flow Statement</a>
+      <div class="dd-divider"></div>
+      <div class="dd-header">Ledgers &amp; Balances</div>
+      <a href="/finreports/trialbalance/" class="dd-link"><span class="dd-icon">&#9878;</span> Trial Balance</a>
+      <a href="/finreports/generalledger/" class="dd-link"><span class="dd-icon">&#128214;</span> General Ledger</a>
+      <a href="/finreports/coa/" class="dd-link"><span class="dd-icon">&#128209;</span> Chart of Accounts</a>
+      <div class="dd-divider"></div>
+      <a href="/finreports/notes/" class="dd-link"><span class="dd-icon">&#128221;</span> Notes to Financial Stmts</a>
+      <a href="/finreports/reports/" class="dd-link"><span class="dd-icon"><a href="/finreports/reports/" class="dd-link"><span class="dd-icon">&#128202;</span> Custom Analytics</a>#128202;</span> Custom Analytics</a>
+      <div class="dd-divider"></div>
+      <div class="dd-header">Sustainability</div>
+      <a href="/finreports/gri/" class="dd-link"><span class="dd-icon">🌍</span> GRI Standards Index</a>
+      <a href="/finreports/gri/1/" class="dd-link"><span class="dd-icon">📋</span> GRI 1: Foundation</a>
+      <a href="/finreports/gri/2/" class="dd-link"><span class="dd-icon">🏢</span> GRI 2: General Disclosures</a>
+      <a href="/finreports/gri/3/" class="dd-link"><span class="dd-icon">📊</span> GRI 3: Material Topics</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="nav-item"><span class="nav-link locked">&#128202; Reports &#128274;</span></div>
+  {% endif %}
+
+  <!-- ── RECEIVABLES & PAYABLES DROPDOWN ── -->
+  <div class="nav-item">
+    <span class="nav-link {% if 'araging' in request.path or 'apaging' in request.path or 'invoicing' in request.path %}active{% endif %}">&#128179; AR / AP <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <div class="dd-header">Accounts Receivable</div>
+      <a href="/finreports/araging/" class="dd-link"><span class="dd-icon">&#128337;</span> AR Aging Report</a>
+      <a href="/finreports/invoicing/" class="dd-link"><span class="dd-icon">&#128196;</span> Sales Invoices</a>
+      <a href="/finreports/data/ar-receipts/" class="dd-link"><span class="dd-icon">&#128178;</span> AR Receipts</a>
+      <div class="dd-divider"></div>
+      <div class="dd-header">Accounts Payable</div>
+      <a href="/finreports/apaging/" class="dd-link"><span class="dd-icon">&#128337;</span> AP Aging Report</a>
+      <a href="/finreports/data/ap-invoices/" class="dd-link"><span class="dd-icon">&#128203;</span> AP Invoices</a>
+      <a href="/finreports/vendors/" class="dd-link"><span class="dd-icon">&#128101;</span> Vendor Management</a>
+    </div>
+  </div>
+
+  <!-- ── OPERATIONS DROPDOWN ── -->
+  <div class="nav-item">
+    <span class="nav-link {% if 'banking' in request.path or 'expenses' in request.path or 'inventory' in request.path or 'tax' in request.path %}active{% endif %}">&#9881; Operations <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <a href="/finreports/banking/" class="dd-link"><span class="dd-icon">&#127974;</span> Banking &amp; Reconciliation</a>
+      <a href="/finreports/expenses/" class="dd-link"><span class="dd-icon">&#128179;</span> Expense Management</a>
+      <a href="/finreports/inventory/" class="dd-link"><span class="dd-icon">&#128230;</span> Inventory &amp; Stock</a>
+      <a href="/finreports/tax/" class="dd-link"><span class="dd-icon">&#128203;</span> Tax Management</a>
+      <div class="dd-divider"></div>
+      <a href="/finreports/currency/" class="dd-link"><span class="dd-icon">&#128178;</span> Exchange Rates</a>
+      <a href="/finreports/mileage/" class="dd-link"><span class="dd-icon">&#128663;</span> Mileage Tracking</a>
+      <a href="/finreports/time/" class="dd-link"><span class="dd-icon">&#128338;</span> Time Tracking</a>
+    </div>
+  </div>
+
+  <!-- ── HR & PAYROLL DROPDOWN ── -->
+  <div class="nav-item">
+    <span class="nav-link {% if 'payroll' in request.path or 'employee' in request.path %}active{% endif %}">&#128101; HR &amp; Payroll <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <a href="/finreports/payroll/" class="dd-link"><span class="dd-icon">&#128176;</span> Payroll Summary</a>
+      <a href="/finreports/data/employees/" class="dd-link"><span class="dd-icon">&#128100;</span> Employee Register</a>
+      {% if is_admin or is_manager %}
+      <a href="/finreports/fixedassets/" class="dd-link"><span class="dd-icon">&#127970;</span> Fixed Assets (IAS 16)</a>
+      <a href="/finreports/budget/" class="dd-link"><span class="dd-icon">&#128202;</span> Budget vs Actual</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ── ENTERPRISE DROPDOWN ── -->
+  {% if is_admin or is_manager %}
+  <div class="nav-item">
+    <span class="nav-link enterprise {% if 'companies' in request.path or 'consolidation' in request.path or 'dimensions' in request.path or 'segments' in request.path or 'revrec' in request.path or 'workflows' in request.path or 'projects' in request.path %}active{% endif %}">&#127775; Enterprise <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <div class="dd-header">Multi-Entity</div>
+      <a href="/finreports/companies/" class="dd-link"><span class="dd-icon">&#127970;</span> Entity Management</a>
+      <a href="/finreports/consolidation/" class="dd-link"><span class="dd-icon">&#128200;</span> Group Consolidation</a>
+      <div class="dd-divider"></div>
+      <div class="dd-header">Advanced Analytics</div>
+      <a href="/finreports/dimensions/" class="dd-link"><span class="dd-icon">&#128208;</span> Dimensional Reporting</a>
+      <a href="/finreports/segments/" class="dd-link"><span class="dd-icon">&#128202;</span> IFRS 8 Segments</a>
+      <a href="/finreports/revrec/" class="dd-link"><span class="dd-icon">&#128178;</span> Revenue Recognition</a>
+      <div class="dd-divider"></div>
+      <div class="dd-header">Governance</div>
+      <a href="/finreports/workflows/" class="dd-link"><span class="dd-icon">&#9989;</span> Approval Workflows</a>
+      <a href="/finreports/projects/" class="dd-link"><span class="dd-icon">&#128736;</span> Project Accounting</a>
+      <a href="/finreports/fx-revaluation/" class="dd-link"><span class="dd-icon">&#128178;</span> FX Revaluation</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="nav-sep"></div>
+
+  <!-- ── DATA ENTRY ── -->
+  <div class="nav-item">
+    <span class="nav-link entry {% if '/data/' in request.path %}active{% endif %}">&#10010; Data Entry <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <a href="/finreports/data/customers/" class="dd-link"><span class="dd-icon">&#128101;</span> Customers</a>
+      <a href="/finreports/data/sales-orders/" class="dd-link"><span class="dd-icon">&#128196;</span> Sales Orders</a>
+      <a href="/finreports/data/journal-entries/" class="dd-link"><span class="dd-icon">&#128221;</span> Journal Entries</a>
+      <div class="dd-divider"></div>
+      <a href="/finreports/invoicing/new/" class="dd-link"><span class="dd-icon">&#128196;</span> New Invoice</a>
+      <a href="/finreports/expenses/new/" class="dd-link"><span class="dd-icon">&#128179;</span> New Expense</a>
+      <a href="/finreports/data/fixed-asset/new/" class="dd-link"><span class="dd-icon">&#127970;</span> New Fixed Asset</a>
+    </div>
+  </div>
+
+  <!-- ── ADMIN ── -->
+  {% if is_admin %}
+  <div class="nav-item">
+    <span class="nav-link admin-link {% if 'admin-panel' in request.path or 'audit' in request.path or 'periods' in request.path %}active{% endif %}">&#9881; Admin <span class="arrow">&#9660;</span></span>
+    <div class="dropdown">
+      <a href="/finreports/admin-panel/" class="dd-link"><span class="dd-icon">&#128100;</span> User Management</a>
+      <a href="/finreports/audit/" class="dd-link"><span class="dd-icon">&#128270;</span> Audit Trail</a>
+      <a href="/finreports/periods/" class="dd-link"><span class="dd-icon">&#128274;</span> Period Lock</a>
+      <div class="dd-divider"></div>
+      <a href="/finreports/admin-panel/reset/" class="dd-link" style="color:var(--red)"><span class="dd-icon">&#9888;</span> System Reset</a>
+    </div>
+  </div>
+  {% endif %}
+</nav>
+{% endif %}
+
+<div class="page">
+{% if messages %}{% for msg in messages %}<div class="success-msg">&#10003; {{ msg }}</div>{% endfor %}{% endif %}
+{% if error %}<div class="error-box">&#9888; {{ error }}</div>{% endif %}
+{% block content %}{% endblock %}
+</div>
+
+<script>
+function switchCurrency(code){
+  document.cookie='aetheryon_currency='+code+';path=/;max-age=31536000';
+  window.location.reload();
+}
+function getCurrency(){
+  var m=document.cookie.match(/aetheryon_currency=(\w+)/);
+  return m?m[1]:'NGN';
+}
+</script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

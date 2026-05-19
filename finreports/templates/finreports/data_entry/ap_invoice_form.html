@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}New AP Invoice{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Post AP Invoice</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Vendor *</label><select name="vendor_id" required>{% for v in vendors %}<option value="{{ v.0 }}">{{ v.0 }} — {{ v.1 }}</option>{% endfor %}</select></div>
+<div class="form-group"><label>Invoice Reference</label><input type="text" name="invoice_ref" placeholder="APINV001"></div></div>
+<div class="form-row"><div class="form-group"><label>Invoice Date *</label><input type="date" name="invoice_date" required></div><div class="form-group"><label>Amount ({{ currency_symbol }}) *</label><input type="number" name="amount" step="0.01" required></div></div>
+<div class="form-group"><label>Expense Account *</label><select name="gl_number" required>{% for g in gl_accounts %}<option value="{{ g.0 }}">{{ g.0 }} — {{ g.1 }}</option>{% endfor %}</select></div>
+<p style="font-size:.75rem;color:var(--muted);margin-bottom:12px">Posts: Dr Expense / Cr Trade Payables (200001)</p>
+<button class="btn btn-success" type="submit">Post Invoice</button> <a href="/finreports/data/ap-invoices/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

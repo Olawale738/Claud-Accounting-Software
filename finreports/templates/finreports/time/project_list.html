@@ -1,0 +1,6 @@
+{% extends "finreports/base.html" %}{% block title %}Projects{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128338; Time Tracking — Projects</h2><a href="/finreports/time/new/" class="btn btn-success btn-sm">+ New Project</a></div>
+<div class="scroll"><table class="data"><tr><th>Project</th><th>Customer</th><th class="r">Hourly Rate</th><th class="r">Budget Hours</th></tr>
+{% for p in projects %}<tr><td>{{ p.name }}</td><td>{{ p.customer }}</td><td class="r">{{ p.rate }}</td><td class="r">{{ p.hours }}</td></tr>{% endfor %}
+{% if not projects %}<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">No projects.</td></tr>{% endif %}
+</table></div><div style="margin-top:12px"><a href="/finreports/time/entries/" class="btn btn-outline">View Time Entries</a></div></div>{% endblock %}

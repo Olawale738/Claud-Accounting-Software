@@ -1,0 +1,21 @@
+{% extends "finreports/base.html" %}{% block title %}Cash Flow Statement{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Statement of Cash Flows (IAS 7)</h2><p>{{ app_name }} &bull; Indirect Method &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/cashflow/pdf/" class="btn btn-pdf btn-sm">⬇ Export PDF</a></div>
+<div class="scroll"><table class="data">
+<tr class="section"><td colspan="2">Operating Activities</td></tr>
+<tr><td>Net Profit</td><td class="r">{{ net_profit }}</td></tr>
+<tr><td>Change in Trade Receivables</td><td class="r">({{ ar_change }})</td></tr>
+<tr class="total"><td>Net Cash from Operating Activities</td><td class="r">{{ operating }}</td></tr>
+<tr class="section"><td colspan="2">Investing Activities</td></tr>
+<tr><td>Purchase of Property, Plant &amp; Equipment</td><td class="r">{{ investing }}</td></tr>
+<tr class="total"><td>Net Cash from Investing Activities</td><td class="r">{{ investing }}</td></tr>
+<tr class="section"><td colspan="2">Financing Activities</td></tr>
+<tr><td>Share Capital Issued</td><td class="r">{{ financing }}</td></tr>
+<tr class="total"><td>Net Cash from Financing Activities</td><td class="r">{{ financing }}</td></tr>
+<tr class="total" style="font-size:1rem"><td>Net Change in Cash</td><td class="r">{{ net_change }}</td></tr>
+<tr class="total"><td>Closing Cash &amp; Cash Equivalents</td><td class="r">{{ closing_cash }}</td></tr>
+</table></div>
+<div class="ifrs-note">Prepared in accordance with IAS 7 using the indirect method.</div>
+</div>{% endblock %}

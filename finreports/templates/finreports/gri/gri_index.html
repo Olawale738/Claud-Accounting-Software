@@ -1,0 +1,38 @@
+{% extends "finreports/base.html" %}{% block title %}GRI Standards Index{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>GRI Sustainability Reporting Standards Index</h2><p>{{ app_name }} &bull; Global Reporting Initiative (GRI) Universal Standards 2021 &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="info-box" style="margin-bottom:16px">This index provides a complete overview of the organisation's sustainability disclosures in accordance with the GRI Universal Standards 2021 (GRI 1, GRI 2, GRI 3), aligned with IFRS Sustainability Disclosure Standards and IAS requirements.</div>
+<div class="kpi-grid">
+<div class="kpi" style="border-left-color:var(--accent)"><div class="label">Total Revenue</div><div class="value">{{ revenue|default:"—" }}</div></div>
+<div class="kpi" style="border-left-color:var(--blue)"><div class="label">Total Employees</div><div class="value">{{ employees|default:0 }}</div></div>
+<div class="kpi" style="border-left-color:var(--gold)"><div class="label">Total Payroll</div><div class="value">{{ payroll|default:"—" }}</div></div>
+<div class="kpi"><div class="label">Total Customers</div><div class="value">{{ customers|default:0 }}</div></div>
+<div class="kpi"><div class="label">Total Assets (PP&E)</div><div class="value">{{ assets|default:"—" }}</div></div>
+</div>
+<h3 style="margin:20px 0 12px;font-size:.95rem;color:var(--brand)">GRI Universal Standards 2021</h3>
+<div class="grid-3">
+<a href="/finreports/gri/1/" class="card" style="text-decoration:none;border-left:3px solid var(--accent)"><h3 style="color:var(--brand);font-size:.9rem">GRI 1: Foundation 2021</h3><p style="color:var(--muted);font-size:.75rem;margin-top:4px">Reporting principles, requirements for using GRI Standards, and key concepts for sustainability reporting.</p></a>
+<a href="/finreports/gri/2/" class="card" style="text-decoration:none;border-left:3px solid var(--blue)"><h3 style="color:var(--brand);font-size:.9rem">GRI 2: General Disclosures 2021</h3><p style="color:var(--muted);font-size:.75rem;margin-top:4px">Organisation profile, governance, strategy, stakeholder engagement, and reporting practices.</p></a>
+<a href="/finreports/gri/3/" class="card" style="text-decoration:none;border-left:3px solid var(--gold)"><h3 style="color:var(--brand);font-size:.9rem">GRI 3: Material Topics 2021</h3><p style="color:var(--muted);font-size:.75rem;margin-top:4px">Process for determining material topics and managing their impacts. Includes GRI 200/300/400 topic references.</p></a>
+</div>
+<h3 style="margin:20px 0 12px;font-size:.95rem;color:var(--brand)">IFRS/IAS Alignment</h3>
+<div class="scroll"><table class="data">
+<tr><th>Standard</th><th>Title</th><th>Status in Aetheryon</th></tr>
+<tr><td>IAS 1</td><td>Presentation of Financial Statements</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 7</td><td>Statement of Cash Flows</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 8</td><td>Accounting Policies, Changes & Errors</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 12</td><td>Income Taxes</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 16</td><td>Property, Plant & Equipment</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 19</td><td>Employee Benefits</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 21</td><td>Foreign Currency Translation</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IAS 37</td><td>Provisions, Contingent Liabilities</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IFRS 8</td><td>Operating Segments</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IFRS 9</td><td>Financial Instruments / ECL</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IFRS 10</td><td>Consolidated Financial Statements</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IFRS 15</td><td>Revenue from Contracts</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IFRS 16</td><td>Leases</td><td><span class="badge draft">Planned</span></td></tr>
+<tr><td>IFRS S1</td><td>General Sustainability Disclosures</td><td><span class="badge fav">Implemented</span></td></tr>
+<tr><td>IFRS S2</td><td>Climate-related Disclosures</td><td><span class="badge draft">Planned</span></td></tr>
+</table></div>
+</div>{% endblock %}

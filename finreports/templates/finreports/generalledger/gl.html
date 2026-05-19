@@ -1,0 +1,18 @@
+{% extends "finreports/base.html" %}{% block title %}General Ledger{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>General Ledger</h2><p>Select an account to view transactions &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<form method="get" style="margin-bottom:16px;display:flex;gap:10px;align-items:end">
+<div class="form-group" style="flex:1"><label>Account</label>
+<select name="account" style="width:100%"><option value="">— Select GL Account —</option>
+{% for a in accounts %}<option value="{{ a.gl }}" {% if a.gl == selected_gl %}selected{% endif %}>{{ a.gl }} — {{ a.name }}</option>{% endfor %}
+</select></div>
+<button class="btn" type="submit">View</button>
+</form>
+{% if entries %}
+<div class="scroll"><table class="data">
+<tr><th>Date</th><th>Description</th><th>Dr/Cr</th><th class="r">Amount</th><th class="r">Running Balance</th></tr>
+{% for e in entries %}<tr><td>{{ e.date }}</td><td>{{ e.desc }}</td><td><span class="badge {% if e.dc == 'debit' %}fav{% else %}adv{% endif %}">{{ e.dc }}</span></td><td class="r">{{ e.amount }}</td><td class="r">{{ e.balance }}</td></tr>{% endfor %}
+</table></div>
+{% elif selected_gl %}<div class="empty-state"><div class="emoji">📭</div><p>No transactions found for this account.</p></div>{% endif %}
+</div>{% endblock %}

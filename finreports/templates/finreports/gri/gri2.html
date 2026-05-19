@@ -1,0 +1,46 @@
+{% extends "finreports/base.html" %}{% block title %}GRI 2: General Disclosures{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/finreports/gri/">GRI Index</a><span>›</span>GRI 2: General Disclosures 2021</div>
+<div class="card">
+<div class="rpt-header"><h2>GRI 2: General Disclosures 2021</h2><p>Organisation profile, strategy, governance, stakeholder engagement</p></div>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-1: Organisational Details</h3>
+<table class="data" style="max-width:500px">
+<tr><td>Legal Name</td><td><strong>{{ app_name }}</strong></td></tr>
+{% for c in company %}<tr><td>Entity Code</td><td>{{ c.0 }}</td></tr><tr><td>Registered Name</td><td>{{ c.1 }}</td></tr>{% endfor %}
+<tr><td>Ownership</td><td>Private Limited Company</td></tr>
+<tr><td>Headquarters</td><td>Lagos, Nigeria</td></tr>
+<tr><td>Reporting Currency</td><td>{{ currency_symbol }} {{ active_currency }}</td></tr>
+</table>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-6: Activities, Value Chain & Stakeholders</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The organisation operates as an integrated financial management and reporting platform. Revenue for the reporting period: <strong>{{ revenue }}</strong>. Total assets under management: <strong>{{ total_assets }}</strong>.</p>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-7: Employees</h3>
+<div class="kpi-grid">
+<div class="kpi"><div class="label">Total Employees</div><div class="value">{{ employees|default:0 }}</div></div>
+</div>
+{% if grade_dist %}
+<table class="data" style="max-width:400px">
+<tr><th>Grade</th><th class="r">Count</th></tr>
+{% for g in grade_dist %}<tr><td>{{ g.0 }}</td><td class="r">{{ g.1 }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-9: Governance Structure & Composition</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">Governance is implemented through role-based access controls: Admin (full access including user management and system reset), Manager (financial reporting and data entry), and Worker (operational views). All actions are logged in an immutable audit trail.</p>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-12: Role of the Highest Governance Body</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The Admin role oversees all financial controls including: period locking (preventing retroactive postings), approval workflow configuration, user management, and system reset capabilities. All governance actions are audit-logged with timestamps and IP tracking.</p>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-22: Statement on Sustainable Development Strategy</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The organisation is committed to transparent financial reporting in accordance with IFRS/IAS standards and GRI sustainability reporting. The system supports multi-currency operations (₦ NGN, $ USD, £ GBP, € EUR) for international stakeholder transparency.</p>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-27: Compliance with Laws & Regulations</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">Financial statements are prepared in compliance with: IFRS (IAS 1, 7, 8, 12, 16, 19, 21, 37), IFRS 8, 9, 10, 15. Tax reporting follows Nigerian FIRS regulations (VAT, CIT, WHT, PAYE) as implemented in the Tax Management module.</p>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">2-28: Membership Associations</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The organisation supports compliance with: GRI Standards Board, IFRS Foundation, International Accounting Standards Board (IASB), Financial Reporting Council of Nigeria (FRCN).</p>
+
+<div class="ifrs-note">GRI 2: General Disclosures 2021 — effective 1 January 2023. All data sourced live from the Aetheryon database. Employee data per IAS 19, revenue per IFRS 15.</div>
+</div>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "finreports/base.html" %}{% block title %}Statement of Financial Position{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Statement of Financial Position (IAS 1)</h2><p>{{ app_name }} &bull; As at {{ end|default:"Current Date" }} &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/balancesheet/pdf/" class="btn btn-pdf btn-sm">⬇ Export PDF</a></div>
+<div class="scroll"><table class="data">
+<tr class="section"><td colspan="2">ASSETS</td></tr>
+{% for a in assets %}<tr><td>{{ a.name }}</td><td class="r">{{ a.amount }}</td></tr>{% endfor %}
+<tr class="total"><td>Total Assets</td><td class="r">{{ total_assets }}</td></tr>
+<tr class="section"><td colspan="2">LIABILITIES</td></tr>
+{% for l in liabilities %}<tr><td>{{ l.name }}</td><td class="r">{{ l.amount }}</td></tr>{% endfor %}
+<tr class="total"><td>Total Liabilities</td><td class="r">{{ total_liab }}</td></tr>
+<tr class="section"><td colspan="2">EQUITY</td></tr>
+{% for e in equity %}<tr><td>{{ e.name }}</td><td class="r">{{ e.amount }}</td></tr>{% endfor %}
+<tr class="total"><td>Total Equity</td><td class="r">{{ total_equity }}</td></tr>
+<tr class="total"><td>Total Liabilities &amp; Equity</td><td class="r">{{ total_le }}</td></tr>
+</table></div>
+{% if balanced %}<div class="success-msg" style="margin-top:12px">✓ Balance sheet is balanced.</div>
+{% else %}<div class="warn-box" style="margin-top:12px">⚠ Balance sheet is NOT balanced. Assets ≠ Liabilities + Equity. Check retained earnings posting.</div>{% endif %}
+<div class="ifrs-note">Prepared in accordance with IAS 1 — Presentation of Financial Statements. Non-current assets presented before current assets.</div>
+</div>{% endblock %}

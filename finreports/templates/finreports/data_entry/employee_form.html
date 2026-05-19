@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}Add Employee{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Add Employee</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Employee ID * (5 chars, e.g. AB001)</label><input type="text" name="employee_id" required placeholder="AB001" maxlength="5" pattern="[A-Z]{2}[0-9]{3}" title="2 uppercase letters + 3 digits"></div>
+<div class="form-group"><label>Employee Name *</label><input type="text" name="employee_name" required placeholder="Last,First"></div></div>
+<div class="form-row"><div class="form-group"><label>Grade *</label><select name="grade_code"><option value="1">Junior</option><option value="2">Mid-level</option><option value="3">Senior</option></select></div>
+<div class="form-group"><label>Salary ({{ currency_symbol }}) *</label><input type="number" name="salary" step="0.01" required></div></div>
+<div class="form-group"><label>Cost Centre</label><input type="text" name="cc_id" value="CKG06" maxlength="5"></div>
+<button class="btn btn-success" type="submit">Add Employee</button> <a href="/finreports/data/employees/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

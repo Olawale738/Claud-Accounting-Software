@@ -1,0 +1,12 @@
+{% extends "finreports/base.html" %}{% block title %}Fixed Assets{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Fixed Assets Register (IAS 16)</h2><p>{{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/fixedassets/pdf/" class="btn btn-pdf btn-sm">⬇ Export PDF</a><a href="/finreports/data/fixed-asset/new/" class="btn btn-success btn-sm">+ Add Asset</a></div>
+<div class="scroll"><table class="data">
+<tr><th>#</th><th>Asset Name</th><th>Acquired</th><th class="r">Cost</th><th class="r">Accum. Dep.</th><th class="r">NBV</th><th>Method</th></tr>
+{% for r in fa_rows %}<tr><td>{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.date }}</td><td class="r">{{ r.cost }}</td><td class="r">{{ r.dep }}</td><td class="r">{{ r.nbv }}</td><td>{{ r.method }}</td></tr>{% endfor %}
+<tr class="total"><td colspan="3">TOTALS</td><td class="r">{{ total_cost }}</td><td class="r">{{ total_dep }}</td><td class="r">{{ total_nbv }}</td><td></td></tr>
+</table></div>
+<div class="ifrs-note">Depreciation calculated per IAS 16 using the straight-line method over estimated useful lives.</div>
+</div>{% endblock %}

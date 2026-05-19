@@ -1,0 +1,6 @@
+{% extends "finreports/base.html" %}{% block title %}Access Denied{% endblock %}
+{% block content %}<div class="card" style="text-align:center;padding:60px 20px">
+<h2 style="color:#c0392b;font-size:1.4rem">&#128274; Access Denied</h2>
+<p style="color:#666;margin:12px 0">Your role (<strong>{{ user_role }}</strong>) does not have access to this page.</p>
+<a href="/finreports/" class="btn">← Back to Home</a>
+</div>{% endblock %}

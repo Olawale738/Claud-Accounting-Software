@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Time Entries{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Time Entries</h2>
+<div class="scroll"><table class="data"><tr><th>Project</th><th>Date</th><th class="r">Hours</th><th>Description</th><th>Billable</th></tr>
+{% for e in entries %}<tr><td>{{ e.project }}</td><td>{{ e.date }}</td><td class="r">{{ e.hours }}</td><td>{{ e.desc }}</td><td>{% if e.billable %}✓{% else %}—{% endif %}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

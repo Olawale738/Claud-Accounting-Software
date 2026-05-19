@@ -1,0 +1,13 @@
+{% extends "finreports/base.html" %}{% block title %}Payslip{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Payslip — {{ payslip.name }}</h2><p>Employee: {{ payslip.employee_id }} &bull; Grade: {{ payslip.grade }}</p></div>
+{% if payslip %}
+<table class="data" style="max-width:400px;margin:0 auto">
+<tr><td>Gross Salary</td><td class="r">{{ payslip.gross }}</td></tr>
+<tr><td>PAYE Tax (7%)</td><td class="r" style="color:var(--red)">-{{ payslip.tax }}</td></tr>
+<tr><td>Pension (8%)</td><td class="r" style="color:var(--red)">-{{ payslip.pension }}</td></tr>
+<tr class="total"><td>Net Pay</td><td class="r" style="color:var(--accent)">{{ payslip.net }}</td></tr>
+</table>
+{% else %}<div class="empty-state"><div class="emoji">📄</div><p>Employee not found.</p></div>{% endif %}
+</div>{% endblock %}

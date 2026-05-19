@@ -1,0 +1,36 @@
+{% extends "finreports/base.html" %}
+{% block title %}Opportunities — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h3 class="m-0">Opportunities</h3>
+    <a class="btn btn-primary btn-sm" href="/finreports/crm/opportunities/new/">+ New opportunity</a>
+  </div>
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-md-4"><select class="form-select" name="stage">
+      <option value="">All stages</option>
+      {% for v, l in stage_choices %}<option value="{{ v }}" {% if v == stage %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select></div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100">Filter</button></div>
+  </form>
+  <div class="card shadow-sm">
+    <table class="table table-sm m-0">
+      <thead><tr><th>Name</th><th>Stage</th><th class="text-end">Amount</th><th class="text-end">Probability</th><th class="text-end">Weighted</th><th>Expected close</th></tr></thead>
+      <tbody>
+        {% for o in opportunities %}
+          <tr>
+            <td><a href="/finreports/crm/opportunities/{{ o.id }}/">{{ o.name }}</a></td>
+            <td><span class="badge bg-info text-dark">{{ o.get_stage_display }}</span></td>
+            <td class="text-end">{{ o.amount|floatformat:0 }} {{ o.currency }}</td>
+            <td class="text-end">{{ o.probability }}%</td>
+            <td class="text-end">{{ o.weighted_amount|floatformat:0 }}</td>
+            <td>{{ o.expected_close|date:"Y-m-d"|default:"—" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No opportunities.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

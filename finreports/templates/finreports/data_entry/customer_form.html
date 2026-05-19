@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}New Customer{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Add Customer</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Customer ID * (6 chars, e.g. ABC001)</label><input type="text" name="customer_id" required placeholder="ABC001" maxlength="6" pattern="[A-Z]{3}[0-9]{3}" title="3 uppercase letters + 3 digits"></div>
+<div class="form-group"><label>Customer Name *</label><input type="text" name="customer_name" required placeholder="Last,First or Company Name"></div></div>
+<div class="form-row"><div class="form-group"><label>Business Type</label><select name="business_type"><option value="1">Organisation</option><option value="2" selected>Individual</option></select></div>
+<div class="form-group"><label>Email</label><input type="email" name="email"></div></div>
+<div class="form-row"><div class="form-group"><label>Address</label><input type="text" name="address" value="N/A"></div><div class="form-group"><label>City</label><input type="text" name="city" value="Lagos"></div></div>
+<button class="btn btn-success" type="submit">Create Customer</button> <a href="/finreports/data/customers/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

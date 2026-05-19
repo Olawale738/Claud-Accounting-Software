@@ -1,0 +1,14 @@
+{% extends "finreports/base.html" %}{% block title %}New Invoice{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Create New Invoice</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row">
+<div class="form-group"><label>Customer *</label><select name="customer_id" required>{% for c in customers %}<option value="{{ c.0 }}">{{ c.1 }}</option>{% endfor %}</select></div>
+<div class="form-group"><label>Total Amount ({{ currency_symbol }}) *</label><input type="number" name="total_amount" step="0.01" required></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Invoice Date *</label><input type="date" name="invoice_date" required></div>
+<div class="form-group"><label>Due Date *</label><input type="date" name="due_date" required></div>
+</div>
+<button class="btn btn-success" type="submit">Create Invoice</button> <a href="/finreports/invoicing/" class="btn btn-outline">Cancel</a>
+</form></div>{% endblock %}

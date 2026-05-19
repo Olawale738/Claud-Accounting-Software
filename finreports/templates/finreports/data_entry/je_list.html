@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Journal Entries{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">Journal Entries</h2><a href="/finreports/data/journal-entries/new/" class="btn btn-success btn-sm">+ New JE</a></div>
+<div class="scroll"><table class="data"><tr><th>JE #</th><th>Date</th><th>Lines</th><th class="r">Total Debit</th></tr>
+{% for e in entries %}<tr><td>{{ e.id }}</td><td>{{ e.date }}</td><td>{{ e.lines }}</td><td class="r">{{ e.total }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "finreports/base.html" %}{% block title %}Invoice #{{ invoice.id }}{% endblock %}
+{% block content %}<div class="card">
+{% if invoice %}<div class="rpt-header"><h2>Invoice #{{ invoice.id }}</h2><p>Customer: {{ invoice.customer_id }} &bull; Status: <span class="badge {{ invoice.status }}">{{ invoice.status }}</span></p></div>
+<table class="data" style="max-width:400px"><tr><td>Date</td><td>{{ invoice.date }}</td></tr><tr><td>Due Date</td><td>{{ invoice.due }}</td></tr><tr class="total"><td>Amount</td><td>{{ invoice.amount }}</td></tr></table>
+<div style="margin-top:16px">{% if invoice.status != 'paid' %}<a href="/finreports/invoicing/{{ invoice.id }}/paid/" class="btn btn-success">Mark as Paid</a>{% endif %} <a href="/finreports/invoicing/{{ invoice.id }}/remind/" class="btn btn-warning">Send Reminder</a></div>
+{% else %}<div class="empty-state"><p>Invoice not found.</p></div>{% endif %}
+</div>{% endblock %}

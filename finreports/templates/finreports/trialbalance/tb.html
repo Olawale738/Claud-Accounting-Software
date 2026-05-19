@@ -1,0 +1,13 @@
+{% extends "finreports/base.html" %}{% block title %}Trial Balance{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Trial Balance</h2><p>{{ app_name }} &bull; Period: {{ start }} to {{ end }} &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/trialbalance/pdf/" class="btn btn-pdf btn-sm">⬇ Export PDF</a></div>
+<div class="scroll"><table class="data">
+<tr><th>GL #</th><th>Account Name</th><th class="r">Debit</th><th class="r">Credit</th></tr>
+{% for r in tb_rows %}<tr><td>{{ r.gl }}</td><td>{{ r.name }}</td><td class="r">{{ r.debit }}</td><td class="r">{{ r.credit }}</td></tr>{% endfor %}
+<tr class="total"><td colspan="2">TOTALS</td><td class="r">{{ total_debit }}</td><td class="r">{{ total_credit }}</td></tr>
+</table></div>
+{% if balanced %}<div class="success-msg" style="margin-top:12px">✓ Trial balance is balanced.</div>
+{% else %}<div class="warn-box" style="margin-top:12px">⚠ Trial balance is NOT balanced.</div>{% endif %}
+</div>{% endblock %}

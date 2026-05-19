@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Admin Panel{% endblock %}
+{% block content %}<div class="card">
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#9881; Admin Panel — User Management</h2><a href="/finreports/admin-panel/users/new/" class="btn btn-success btn-sm">+ New User</a></div>
+<div class="scroll"><table class="data">
+<tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.email }}</td><td><span class="badge {{ u.role|lower }}">{{ u.role }}</span></td><td>{% if u.active %}<span class="badge fav">Active</span>{% else %}<span class="badge adv">Disabled</span>{% endif %}</td><td>{{ u.last_login|default:"Never" }}</td>
+<td><a href="/finreports/admin-panel/users/{{ u.id }}/edit/" class="btn btn-sm btn-outline">Edit</a> <a href="/finreports/admin-panel/users/{{ u.id }}/toggle/" class="btn btn-sm btn-warning">Toggle</a> <a href="/finreports/admin-panel/users/{{ u.id }}/delete/" class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?')">Delete</a></td></tr>{% endfor %}
+</table></div></div>{% endblock %}

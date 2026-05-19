@@ -1,0 +1,31 @@
+{% extends "finreports/base.html" %}{% block title %}GRI 1: Foundation{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/finreports/gri/">GRI Index</a><span>›</span>GRI 1: Foundation 2021</div>
+<div class="card">
+<div class="rpt-header"><h2>GRI 1: Foundation 2021</h2><p>Requirements and principles for using the GRI Standards</p></div>
+<h3 style="margin:16px 0 8px;color:var(--brand)">1. Purpose and System of the GRI Standards</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The GRI Standards enable organisations to report on their most significant impacts on the economy, environment, and people, including impacts on human rights. {{ app_name }} implements GRI reporting to provide stakeholders with transparent, comparable, and reliable sustainability information alongside financial data.</p>
+<h3 style="margin:16px 0 8px;color:var(--brand)">2. Key Concepts for Sustainability Reporting</h3>
+<div class="scroll"><table class="data">
+<tr><th>Concept</th><th>Description</th><th>Aetheryon Implementation</th></tr>
+<tr><td>Impact</td><td>Effect an organisation has or could have on the economy, environment, and people</td><td>Tracked through financial statements (IAS 1), employee data (IAS 19), and tax reporting</td></tr>
+<tr><td>Material Topic</td><td>A topic that represents the most significant impacts</td><td>Identified through GRI 3 materiality assessment using live financial data</td></tr>
+<tr><td>Due Diligence</td><td>Process to identify, prevent, mitigate, and account for negative impacts</td><td>Audit trail, approval workflows, and period controls in system</td></tr>
+<tr><td>Stakeholder</td><td>Entity or individual affected by the organisation</td><td>Customers ({{ customers|default:0 }}), employees, vendors, investors tracked in system</td></tr>
+</table></div>
+<h3 style="margin:16px 0 8px;color:var(--brand)">3. Reporting Principles</h3>
+<div class="scroll"><table class="data">
+<tr><th>Principle</th><th>Requirement</th><th>How Aetheryon Ensures Compliance</th></tr>
+<tr><td><strong>Accuracy</strong></td><td>Information must be sufficiently accurate and detailed</td><td>All data is live from PostgreSQL with double-entry verification. Trial balance must balance.</td></tr>
+<tr><td><strong>Balance</strong></td><td>Report both positive and negative impacts</td><td>P&L shows both revenue and expenses. AR aging flags overdue accounts.</td></tr>
+<tr><td><strong>Clarity</strong></td><td>Accessible and understandable</td><td>Role-based dashboards, KPI cards, colour-coded badges, and PDF exports.</td></tr>
+<tr><td><strong>Comparability</strong></td><td>Enable comparison over time and with peers</td><td>Date range filters on all reports. Multi-currency (₦/$/£/€) for cross-border comparison.</td></tr>
+<tr><td><strong>Completeness</strong></td><td>Cover all material topics</td><td>Full financial lifecycle: SO → Invoice → Receipt → GL → Reports → GRI.</td></tr>
+<tr><td><strong>Sustainability Context</strong></td><td>Present impacts in broader context</td><td>IFRS alignment notes, IAS references on every report page.</td></tr>
+<tr><td><strong>Timeliness</strong></td><td>Report on a regular schedule</td><td>Real-time data. Reports generated live from current database state.</td></tr>
+<tr><td><strong>Verifiability</strong></td><td>Information can be examined and verified</td><td>Immutable audit trail. All transactions have GL references and timestamps.</td></tr>
+</table></div>
+<h3 style="margin:16px 0 8px;color:var(--brand)">4. Requirements for Using the GRI Standards</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">To report in accordance with the GRI Standards, an organisation must: (a) apply the reporting principles (above), (b) report the disclosures in GRI 2 and GRI 3, (c) determine its material topics using GRI 3, and (d) report the disclosures for each material topic using the relevant GRI Topic Standards (200/300/400 series).</p>
+<div class="ifrs-note">GRI 1: Foundation 2021 was effective from 1 January 2023. This report is prepared in accordance with the GRI Standards and aligned with IFRS Sustainability Disclosure Standards (IFRS S1 and IFRS S2 where applicable).</div>
+</div>{% endblock %}

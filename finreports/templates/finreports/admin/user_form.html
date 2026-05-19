@@ -1,0 +1,10 @@
+{% extends "finreports/base.html" %}{% block title %}{% if edit_user %}Edit User{% else %}New User{% endif %}{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">{% if edit_user %}Edit User: {{ edit_user.username }}{% else %}Create New User{% endif %}</h2>
+<form method="post">{% csrf_token %}
+{% if not edit_user %}<div class="form-group"><label>Username *</label><input type="text" name="username" required></div>{% endif %}
+<div class="form-row"><div class="form-group"><label>First Name</label><input type="text" name="first_name" value="{{ edit_user.first_name|default:'' }}"></div><div class="form-group"><label>Last Name</label><input type="text" name="last_name" value="{{ edit_user.last_name|default:'' }}"></div></div>
+<div class="form-group"><label>Email</label><input type="email" name="email" value="{{ edit_user.email|default:'' }}"></div>
+<div class="form-group"><label>Password {% if edit_user %}(leave blank to keep){% else %}*{% endif %}</label><input type="password" name="password" {% if not edit_user %}required{% endif %}></div>
+<div class="form-group"><label>Role *</label><select name="role"><option {% if edit_role == 'Admin' %}selected{% endif %}>Admin</option><option {% if edit_role == 'Manager' %}selected{% endif %}>Manager</option><option {% if edit_role == 'Worker' or not edit_role %}selected{% endif %}>Worker</option></select></div>
+<button class="btn btn-success" type="submit">{% if edit_user %}Update{% else %}Create{% endif %} User</button> <a href="/finreports/admin-panel/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

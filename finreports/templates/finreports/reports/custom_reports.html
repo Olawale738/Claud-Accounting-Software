@@ -1,0 +1,6 @@
+{% extends "finreports/base.html" %}{% block title %}Analytics{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128202; Custom Analytics</h2>
+{% if top_customers %}<h3 style="font-size:.88rem;color:var(--brand);margin-bottom:8px">Top 10 Customers by Revenue</h3>
+<table class="data"><tr><th>Customer</th><th class="r">Revenue</th></tr>{% for c in top_customers %}<tr><td>{{ c.name }}</td><td class="r">{{ c.revenue }}</td></tr>{% endfor %}</table>
+{% else %}<div class="empty-state"><p>No revenue data to analyse.</p></div>{% endif %}
+</div>{% endblock %}

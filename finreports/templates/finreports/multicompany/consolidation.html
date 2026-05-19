@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Consolidation{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128200; Group Consolidation (IFRS 10)</h2>
+<p style="color:var(--muted);font-size:.82rem;margin-bottom:16px">Consolidate financial statements across all entities. Eliminate intercompany transactions.</p>
+{% if entities %}<table class="data"><tr><th>Entity Code</th><th>Entity Name</th></tr>{% for e in entities %}<tr><td>{{ e.code }}</td><td>{{ e.name }}</td></tr>{% endfor %}</table>{% endif %}
+<div style="margin-top:16px"><a href="/finreports/consolidation/run/" class="btn btn-success">Run Consolidation</a></div></div>{% endblock %}

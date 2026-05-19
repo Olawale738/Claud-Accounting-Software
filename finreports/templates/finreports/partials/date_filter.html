@@ -1,0 +1,9 @@
+<div class="page-actions">
+  <form method="get" class="date-filter">
+    {% if start %}<label>From</label><input type="date" name="start" value="{{ start }}">
+    <label>To</label><input type="date" name="end" value="{{ end }}">{% endif %}
+    {% if query_date or as_at %}<label>As at</label><input type="date" name="{% if as_at %}as_at{% else %}query_date{% endif %}" value="{{ query_date|default:as_at }}">{% endif %}
+    <button type="submit" class="btn btn-sm">Apply</button>
+  </form>
+  {% if pdf_url %}<a href="{{ pdf_url }}?start={{ start }}&end={{ end }}&query_date={{ query_date }}&as_at={{ as_at }}" class="btn btn-pdf btn-sm" style="text-decoration:none">⬇ Export PDF</a>{% endif %}
+</div>

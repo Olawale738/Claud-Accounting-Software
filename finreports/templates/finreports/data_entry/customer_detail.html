@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Customer {{ customer.id }}{% endblock %}
+{% block content %}<div class="breadcrumb"><a href="/finreports/data/customers/">Customers</a><span>›</span>{{ customer.name }}</div>
+<div class="card"><h2 style="font-size:1rem;color:var(--brand)">{{ customer.name }} ({{ customer.id }})</h2></div>
+{% if orders %}<div class="card"><h3 style="font-size:.9rem;color:var(--brand);margin-bottom:8px">Sales Orders</h3>
+<table class="data"><tr><th>Order #</th><th>Date</th></tr>{% for o in orders %}<tr><td><a href="/finreports/data/sales-orders/{{ o.id }}/">{{ o.id }}</a></td><td>{{ o.date }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if invoices %}<div class="card"><h3 style="font-size:.9rem;color:var(--brand);margin-bottom:8px">Invoices</h3>
+<table class="data"><tr><th>Invoice #</th><th>Date</th><th class="r">Amount</th></tr>{% for i in invoices %}<tr><td>{{ i.id }}</td><td>{{ i.date }}</td><td class="r">{{ i.amount }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

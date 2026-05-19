@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Segments{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">IFRS 8 — Segment Reporting</h2>
+{% for s in segments %}<div class="tag" style="margin:2px">{{ s.name }}</div>{% endfor %}
+<form method="post" action="/finreports/segments/new/" style="display:flex;gap:6px;margin-top:12px">{% csrf_token %}<input type="text" name="segment_name" placeholder="Segment name" required style="width:200px"><button class="btn btn-sm btn-success">Add Segment</button></form>
+</div>{% endblock %}

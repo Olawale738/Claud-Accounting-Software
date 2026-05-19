@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}System Reset{% endblock %}
+{% block content %}<div class="card" style="max-width:500px;margin:40px auto">
+<h2 style="color:var(--red);font-size:1.1rem;margin-bottom:12px">⚠ Full System Reset</h2>
+<p style="font-size:.82rem;color:#555;margin-bottom:16px">This will permanently delete ALL transactional data: customers, orders, invoices, receipts, journal entries, employees, fixed assets, and budgets. Reference data (Chart of Accounts, products, cost centres) will be preserved.</p>
+<p style="font-size:.82rem;color:var(--red);font-weight:600;margin-bottom:16px">This action CANNOT be undone.</p>
+<form method="post">{% csrf_token %}
+<div class="form-group"><label>Type RESET to confirm</label><input type="text" name="confirm" required placeholder="Type RESET"></div>
+<button class="btn btn-danger" type="submit">Reset Entire System</button> <a href="/finreports/admin-panel/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "finreports/base.html" %}{% block title %}GRI 3: Material Topics{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/finreports/gri/">GRI Index</a><span>›</span>GRI 3: Material Topics 2021</div>
+<div class="card">
+<div class="rpt-header"><h2>GRI 3: Material Topics 2021</h2><p>Determining material topics and managing their impacts</p></div>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">3-1: Process to Determine Material Topics</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.7">Material topics are identified through analysis of the organisation's financial data, stakeholder impacts, and regulatory requirements. The process considers: (1) significance of economic impacts measured through revenue, costs, and asset values; (2) employee welfare through payroll and grade distribution analysis; (3) tax compliance and fiscal contributions; (4) supply chain impacts through vendor and AP analysis.</p>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">3-2: List of Material Topics</h3>
+<div class="scroll"><table class="data">
+<tr><th>#</th><th>Material Topic</th><th>GRI Topic Standard</th><th>IFRS/IAS Alignment</th><th>Live Data</th></tr>
+<tr><td>1</td><td>Economic Performance</td><td>GRI 201</td><td>IAS 1, IFRS 15</td><td>Revenue, P&L, Balance Sheet</td></tr>
+<tr><td>2</td><td>Market Presence</td><td>GRI 202</td><td>IAS 19</td><td>Employee salaries vs local benchmarks</td></tr>
+<tr><td>3</td><td>Indirect Economic Impacts</td><td>GRI 203</td><td>IAS 16</td><td>Fixed asset investment: {{ assets|default:"—" }}</td></tr>
+<tr><td>4</td><td>Procurement Practices</td><td>GRI 204</td><td>IAS 2</td><td>AP invoices, vendor spend analysis</td></tr>
+<tr><td>5</td><td>Anti-Corruption</td><td>GRI 205</td><td>IAS 37</td><td>Audit trail, approval workflows</td></tr>
+<tr><td>6</td><td>Tax</td><td>GRI 207</td><td>IAS 12</td><td>Tax returns: {{ tax_paid|default:"—" }}</td></tr>
+<tr><td>7</td><td>Employment</td><td>GRI 401</td><td>IAS 19</td><td>Payroll: {{ payroll|default:"—" }}</td></tr>
+<tr><td>8</td><td>Training & Education</td><td>GRI 404</td><td>IAS 19</td><td>Grade distribution tracked</td></tr>
+<tr><td>9</td><td>Diversity & Equal Opportunity</td><td>GRI 405</td><td>IAS 19</td><td>Employee grade analysis</td></tr>
+<tr><td>10</td><td>Customer Privacy</td><td>GRI 418</td><td>—</td><td>Role-based access controls</td></tr>
+</table></div>
+
+<h3 style="margin:16px 0 8px;color:var(--brand)">3-3: Management of Material Topics</h3>
+
+<h4 style="margin:12px 0 6px;color:var(--brand);font-size:.85rem">GRI 201: Economic Performance</h4>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The organisation tracks economic performance through live financial reporting: Statement of Financial Position (IAS 1), Statement of Profit or Loss (IAS 1), Statement of Cash Flows (IAS 7). All amounts are available in multiple currencies (₦, $, £, €). Outstanding trade receivables: <strong>{{ ar_outstanding|default:"—" }}</strong>.</p>
+
+<h4 style="margin:12px 0 6px;color:var(--brand);font-size:.85rem">GRI 207: Tax</h4>
+<p style="font-size:.82rem;color:#555;line-height:1.7">Tax management is integrated directly into the accounting system. The organisation files and tracks: VAT (Value Added Tax), CIT (Company Income Tax), WHT (Withholding Tax), and PAYE. Tax codes are embedded in sales order items and purchase order items per the Nigerian FIRS framework. Total tax paid in filed returns: <strong>{{ tax_paid|default:"—" }}</strong>.</p>
+
+<h4 style="margin:12px 0 6px;color:var(--brand);font-size:.85rem">GRI 401: Employment</h4>
+<p style="font-size:.82rem;color:#555;line-height:1.7">Employee data is maintained in real-time. Total payroll cost: <strong>{{ payroll|default:"—" }}</strong>. Employees are graded (Junior, Mid, Senior) with corresponding salary scales. Cost centres track departmental allocation of personnel costs. Payslips include PAYE tax (7%), pension contributions (8%), and net pay calculations per IAS 19.</p>
+
+<h4 style="margin:12px 0 6px;color:var(--brand);font-size:.85rem">GRI 205: Anti-Corruption</h4>
+<p style="font-size:.82rem;color:#555;line-height:1.7">The system implements multiple anti-corruption controls: immutable audit trail logging all actions, approval workflows requiring manager/admin sign-off above configurable thresholds, period locking to prevent retroactive postings, and role-based access ensuring separation of duties between data entry (Worker), review (Manager), and system administration (Admin).</p>
+
+<div class="ifrs-note">GRI 3: Material Topics 2021 — effective 1 January 2023. Material topics identified through double materiality assessment considering both impact materiality and financial materiality, consistent with IFRS S1 General Requirements for Disclosure of Sustainability-related Financial Information.</div>
+</div>{% endblock %}

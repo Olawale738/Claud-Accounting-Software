@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}AP Aging{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Trade Payables Aging Analysis</h2><p>{{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="scroll"><table class="data">
+<tr><th>Invoice #</th><th>Date</th><th class="r">Amount</th><th class="r">Days</th><th>Bucket</th></tr>
+{% for r in ap_rows %}<tr><td>{{ r.id }}</td><td>{{ r.date }}</td><td class="r">{{ r.amount }}</td><td class="r">{{ r.days }}</td><td><span class="badge {% if r.days > 90 %}adv{% elif r.days > 60 %}unpaid{% else %}fav{% endif %}">{{ r.bucket }}</span></td></tr>{% endfor %}
+{% if not ap_rows %}<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">No outstanding payables.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

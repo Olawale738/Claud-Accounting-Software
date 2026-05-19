@@ -1,0 +1,10 @@
+{% extends "finreports/base.html" %}{% block title %}Mileage{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128663; Mileage Log</h2>
+<form method="post" action="/finreports/mileage/log/" style="display:flex;gap:6px;align-items:end;flex-wrap:wrap">{% csrf_token %}
+<input type="date" name="trip_date" required style="width:120px"><input type="text" name="from_location" placeholder="From" required style="width:120px">
+<input type="text" name="to_location" placeholder="To" required style="width:120px"><input type="number" name="miles" step="0.1" placeholder="Miles" required style="width:80px">
+<input type="number" name="rate_per_mile" step="0.01" value="0.45" style="width:80px"><input type="text" name="purpose" placeholder="Purpose" style="width:120px">
+<button class="btn btn-sm btn-success" type="submit">Log</button></form></div>
+<div class="scroll"><table class="data"><tr><th>Date</th><th>From</th><th>To</th><th class="r">Miles</th><th class="r">Rate</th><th class="r">Total</th><th>Purpose</th></tr>
+{% for t in trips %}<tr><td>{{ t.date }}</td><td>{{ t.from }}</td><td>{{ t.to }}</td><td class="r">{{ t.miles }}</td><td class="r">{{ t.rate }}</td><td class="r">{{ t.total|floatformat:2 }}</td><td>{{ t.purpose }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

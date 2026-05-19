@@ -1,0 +1,6 @@
+{% extends "finreports/base.html" %}{% block title %}Period Lock{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128274; Period Management</h2>
+<p style="color:var(--muted);font-size:.82rem;margin-bottom:16px">Lock accounting periods to prevent retroactive postings. All lock/unlock actions are recorded in the audit trail.</p>
+<form method="post" action="/finreports/periods/lock/">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Period</label><input type="text" name="period" placeholder="YYYY-MM" required></div><div class="form-group"><label>Action</label><select name="action"><option value="lock">Lock</option><option value="unlock">Unlock</option></select></div></div>
+<button class="btn btn-warning" type="submit">Apply</button></form></div>{% endblock %}

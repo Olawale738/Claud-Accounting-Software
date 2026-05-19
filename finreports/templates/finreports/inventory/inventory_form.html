@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Add Inventory{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Add Inventory Item</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Item Name *</label><input type="text" name="item_name" required></div><div class="form-group"><label>SKU</label><input type="text" name="sku"></div></div>
+<div class="form-row"><div class="form-group"><label>Cost Price ({{ currency_symbol }}) *</label><input type="number" name="cost_price" step="0.01" required></div><div class="form-group"><label>Selling Price ({{ currency_symbol }}) *</label><input type="number" name="selling_price" step="0.01" required></div></div>
+<div class="form-row"><div class="form-group"><label>Opening Stock</label><input type="number" name="stock_qty" value="0"></div><div class="form-group"><label>Reorder Level</label><input type="number" name="reorder_level" value="10"></div></div>
+<button class="btn btn-success" type="submit">Add Item</button> <a href="/finreports/inventory/" class="btn btn-outline">Cancel</a>
+</form></div>{% endblock %}

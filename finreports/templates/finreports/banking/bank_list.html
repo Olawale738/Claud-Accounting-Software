@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Banking{% endblock %}
+{% block content %}<div class="card">
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#127974; Bank Accounts</h2><a href="/finreports/banking/new/" class="btn btn-success btn-sm">+ Add Account</a></div>
+<div class="scroll"><table class="data">
+<tr><th>Account Name</th><th>Bank</th><th>Account Number</th><th class="r">Balance</th><th>Actions</th></tr>
+{% for a in accounts %}<tr><td>{{ a.name }}</td><td>{{ a.bank }}</td><td>{{ a.number }}</td><td class="r">{{ a.balance }}</td><td><a href="/finreports/banking/{{ a.id }}/transactions/" class="btn btn-sm btn-outline">Transactions</a></td></tr>{% endfor %}
+{% if not accounts %}<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">No bank accounts. <a href="/finreports/banking/new/">Add one</a>.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Entities{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#127970; Entity Management</h2><a href="/finreports/companies/new/" class="btn btn-success btn-sm">+ New Entity</a></div>
+<div class="scroll"><table class="data"><tr><th>Code</th><th>Name</th><th>Country</th><th>Currency</th></tr>
+{% for c in companies %}<tr><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.country }}</td><td>{{ c.currency }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

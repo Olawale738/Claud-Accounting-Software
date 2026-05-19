@@ -1,0 +1,45 @@
+{% extends "finreports/base.html" %}
+{% block title %}AI Anomaly Scan — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h3>Journal anomaly scan</h3>
+  <p class="text-muted">Scans the most recent journal lines and flags entries that may need review (round-number outliers, weekend postings, duplicates, etc.).</p>
+
+  {% if not result.ok %}
+    <div class="alert alert-warning">{{ result.error|default:"AI not available." }}</div>
+  {% else %}
+    {% if result.summary %}<div class="alert alert-info"><strong>Summary:</strong> {{ result.summary }}</div>{% endif %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-header"><strong>Flagged entries ({{ result.flagged|length }})</strong></div>
+      <table class="table m-0 table-sm">
+        <thead><tr><th>#</th><th>Severity</th><th>Reason</th></tr></thead>
+        <tbody>
+          {% for f in result.flagged %}
+            <tr>
+              <td>{{ f.idx }}</td>
+              <td><span class="badge bg-{% if f.severity == 'high' %}danger{% elif f.severity == 'medium' %}warning text-dark{% else %}secondary{% endif %}">{{ f.severity }}</span></td>
+              <td>{{ f.reason }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="text-center text-muted py-3">No anomalies detected.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  <div class="card shadow-sm">
+    <div class="card-header"><strong>Sample scanned ({{ transactions|length }} rows)</strong></div>
+    <table class="table m-0 table-sm table-striped">
+      <thead><tr><th>#</th><th>JE</th><th>Date</th><th>Description</th><th>Account</th><th>D/C</th><th class="text-end">Amount</th></tr></thead>
+      <tbody>
+        {% for t in transactions %}
+          <tr><td>{{ forloop.counter0 }}</td><td>{{ t.je_id }}</td><td>{{ t.date }}</td>
+            <td>{{ t.description }}</td><td>{{ t.account }}</td><td>{{ t.dr_cr }}</td>
+            <td class="text-end">{{ t.amount|floatformat:2 }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

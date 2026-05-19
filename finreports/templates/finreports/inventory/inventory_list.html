@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Inventory{% endblock %}
+{% block content %}<div class="card">
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128230; Inventory</h2><div><a href="/finreports/inventory/new/" class="btn btn-success btn-sm">+ Add Item</a> <a href="/finreports/inventory/movement/" class="btn btn-outline btn-sm">Stock Movement</a> <a href="/finreports/stock-alerts/" class="btn btn-warning btn-sm">⚠ Alerts</a></div></div>
+<div class="scroll"><table class="data">
+<tr><th>Item</th><th>SKU</th><th class="r">Cost</th><th class="r">Price</th><th class="r">Stock</th><th class="r">Reorder</th><th>Status</th></tr>
+{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.sku }}</td><td class="r">{{ i.cost }}</td><td class="r">{{ i.price }}</td><td class="r">{{ i.qty }}</td><td class="r">{{ i.reorder }}</td><td>{% if i.low %}<span class="badge adv">LOW</span>{% else %}<span class="badge fav">OK</span>{% endif %}</td></tr>{% endfor %}
+{% if not items %}<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No inventory items.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

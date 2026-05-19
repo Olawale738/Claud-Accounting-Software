@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Invoices{% endblock %}
+{% block content %}<div class="card">
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128196; Sales Invoices</h2><a href="/finreports/invoicing/new/" class="btn btn-success btn-sm">+ New Invoice</a></div>
+<div class="scroll"><table class="data">
+<tr><th>#</th><th>Customer</th><th>Date</th><th>Due Date</th><th class="r">Amount</th><th>Status</th><th>Actions</th></tr>
+{% for inv in invoices %}<tr><td><a href="/finreports/invoicing/{{ inv.id }}/">{{ inv.id }}</a></td><td>{{ inv.customer_name }}</td><td>{{ inv.date }}</td><td>{{ inv.due }}</td><td class="r">{{ inv.amount }}</td><td><span class="badge {{ inv.status }}">{{ inv.status }}</span></td><td>{% if inv.status != 'paid' %}<a href="/finreports/invoicing/{{ inv.id }}/paid/" class="btn btn-sm btn-success">Mark Paid</a>{% endif %}</td></tr>{% endfor %}
+{% if not invoices %}<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No invoices yet. <a href="/finreports/invoicing/new/">Create your first invoice</a>.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

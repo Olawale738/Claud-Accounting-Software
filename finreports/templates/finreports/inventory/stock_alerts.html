@@ -1,0 +1,7 @@
+{% extends "finreports/base.html" %}{% block title %}Stock Alerts{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--red);margin-bottom:16px">⚠ Low Stock Alerts</h2>
+{% if alerts %}<div class="scroll"><table class="data"><tr><th>Item</th><th class="r">Current Stock</th><th class="r">Reorder Level</th></tr>
+{% for a in alerts %}<tr><td>{{ a.name }}</td><td class="r" style="color:var(--red)">{{ a.qty }}</td><td class="r">{{ a.reorder }}</td></tr>{% endfor %}
+</table></div>{% else %}<div class="success-msg">All items are above reorder levels.</div>{% endif %}
+</div>{% endblock %}

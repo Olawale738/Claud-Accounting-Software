@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}AR Receipts{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">AR Receipts</h2><a href="/finreports/data/ar-receipts/new/" class="btn btn-success btn-sm">+ Post Receipt</a></div>
+<div class="scroll"><table class="data"><tr><th>Receipt #</th><th>Customer</th><th>Date</th><th class="r">Amount</th></tr>
+{% for r in receipts %}<tr><td>{{ r.id }}</td><td>{{ r.customer }}</td><td>{{ r.date }}</td><td class="r">{{ r.amount }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "finreports/base.html" %}{% block title %}Vendors{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128101; Vendor Management</h2>
+<div class="kpi-grid"><div class="kpi"><div class="label">Total AP Outstanding</div><div class="value">{{ total_ap|default:"—" }}</div></div></div>
+{% if vendors %}<div class="scroll"><table class="data"><tr><th>Vendor ID</th><th>Vendor Name</th></tr>
+{% for v in vendors %}<tr><td>{{ v.id }}</td><td>{{ v.name }}</td></tr>{% endfor %}
+</table></div>{% else %}<div class="empty-state"><p>No vendors in system.</p></div>{% endif %}
+</div>{% endblock %}

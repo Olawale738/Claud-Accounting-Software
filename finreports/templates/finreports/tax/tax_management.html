@@ -1,0 +1,14 @@
+{% extends "finreports/base.html" %}{% block title %}Tax{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128203; Tax Management</h2>
+{% if returns %}<div class="scroll"><table class="data">
+<tr><th>#</th><th>Type</th><th>Period</th><th class="r">Output Tax</th><th class="r">Input Tax</th><th class="r">Net Liability</th><th>Status</th></tr>
+{% for r in returns %}<tr><td>{{ r.id }}</td><td>{{ r.type }}</td><td>{{ r.start }} — {{ r.end }}</td><td class="r">{{ r.output }}</td><td class="r">{{ r.input }}</td><td class="r">{{ r.net }}</td><td><span class="badge {{ r.status }}">{{ r.status }}</span></td></tr>{% endfor %}
+</table></div>{% else %}<div class="empty-state"><div class="emoji">📋</div><p>No tax returns filed.</p></div>{% endif %}
+<h3 style="margin-top:20px;font-size:.9rem;color:var(--brand)">File New Tax Return</h3>
+<form method="post" action="/finreports/tax/return/">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Tax Type *</label><select name="tax_type" required><option>VAT</option><option>CIT</option><option>WHT</option><option>PAYE</option></select></div><div class="form-group"><label>Period Start *</label><input type="date" name="period_start" required></div></div>
+<div class="form-row"><div class="form-group"><label>Period End *</label><input type="date" name="period_end" required></div><div class="form-group"><label>Output Tax *</label><input type="number" name="output_tax" step="0.01" required></div></div>
+<div class="form-row"><div class="form-group"><label>Input Tax *</label><input type="number" name="input_tax" step="0.01" required></div><div class="form-group"><label>Notes</label><input type="text" name="notes"></div></div>
+<button class="btn btn-success" type="submit">Save Return</button>
+</form></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "finreports/base.html" %}{% block title %}Data Entry{% endblock %}
+{% block content %}
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#10010; Data Entry Centre</h2>
+<div class="grid-3">
+<a href="/finreports/data/customers/" class="card" style="text-decoration:none;border-left:3px solid var(--accent)"><h3 style="color:var(--brand);font-size:.9rem">&#128101; Customers</h3><p style="color:var(--muted);font-size:.75rem">Add, view, manage customers</p></a>
+<a href="/finreports/data/sales-orders/" class="card" style="text-decoration:none;border-left:3px solid var(--blue)"><h3 style="color:var(--brand);font-size:.9rem">&#128196; Sales Orders</h3><p style="color:var(--muted);font-size:.75rem">Create and track orders</p></a>
+<a href="/finreports/data/journal-entries/" class="card" style="text-decoration:none;border-left:3px solid var(--gold)"><h3 style="color:var(--brand);font-size:.9rem">&#128221; Journal Entries</h3><p style="color:var(--muted);font-size:.75rem">Post double-entry journals</p></a>
+<a href="/finreports/data/ar-receipts/" class="card" style="text-decoration:none;border-left:3px solid var(--accent2)"><h3 style="color:var(--brand);font-size:.9rem">&#128178; AR Receipts</h3><p style="color:var(--muted);font-size:.75rem">Record customer payments</p></a>
+<a href="/finreports/data/ap-invoices/" class="card" style="text-decoration:none;border-left:3px solid #8e44ad"><h3 style="color:var(--brand);font-size:.9rem">&#128203; AP Invoices</h3><p style="color:var(--muted);font-size:.75rem">Record supplier bills</p></a>
+<a href="/finreports/data/employees/" class="card" style="text-decoration:none;border-left:3px solid #16a085"><h3 style="color:var(--brand);font-size:.9rem">&#128100; Employees</h3><p style="color:var(--muted);font-size:.75rem">Employee register</p></a>
+<a href="/finreports/invoicing/new/" class="card" style="text-decoration:none;border-left:3px solid #e67e22"><h3 style="color:var(--brand);font-size:.9rem">&#128196; New Invoice</h3><p style="color:var(--muted);font-size:.75rem">Create sales invoice</p></a>
+<a href="/finreports/data/fixed-asset/new/" class="card" style="text-decoration:none;border-left:3px solid var(--red)"><h3 style="color:var(--brand);font-size:.9rem">&#127970; New Fixed Asset</h3><p style="color:var(--muted);font-size:.75rem">Register PP&E</p></a>
+<a href="/finreports/data/budget/" class="card" style="text-decoration:none;border-left:3px solid #2c3e50"><h3 style="color:var(--brand);font-size:.9rem">&#128202; Budget</h3><p style="color:var(--muted);font-size:.75rem">Set budget lines</p></a>
+</div>{% endblock %}

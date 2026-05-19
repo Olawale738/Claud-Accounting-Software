@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Stock Movement{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Record Stock Movement</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Item *</label><select name="item_id" required>{% for i in items %}<option value="{{ i.0 }}">{{ i.1 }}</option>{% endfor %}</select></div><div class="form-group"><label>Date *</label><input type="date" name="movement_date" required></div></div>
+<div class="form-row"><div class="form-group"><label>Quantity *</label><input type="number" name="quantity" required></div><div class="form-group"><label>Type *</label><select name="movement_type"><option>purchase</option><option>sale</option><option>adjustment</option><option>return</option></select></div></div>
+<div class="form-group"><label>Reference</label><input type="text" name="reference"></div>
+<button class="btn btn-success" type="submit">Record Movement</button> <a href="/finreports/inventory/" class="btn btn-outline">Cancel</a>
+</form></div>{% endblock %}

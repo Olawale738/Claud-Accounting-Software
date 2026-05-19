@@ -1,0 +1,24 @@
+{% extends "finreports/base.html" %}{% block title %}Home — Aetheryon{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;padding:30px 20px">
+  <h2 style="color:var(--brand);margin-bottom:6px">Welcome to Aetheryon Accounting Software</h2>
+  <p style="color:var(--muted);margin-bottom:20px">IFRS-Compliant Financial Management System &bull; All amounts shown in <strong>{{ currency_symbol }}</strong></p>
+</div>
+<div class="grid-3">
+  <a href="/finreports/dashboard/" class="card" style="text-decoration:none;border-left:3px solid var(--accent)"><h3 style="color:var(--brand)">&#128202; Dashboard</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">KPIs, revenue charts, quick overview</p></a>
+  {% if is_admin or is_manager %}
+  <a href="/finreports/balancesheet/" class="card" style="text-decoration:none;border-left:3px solid var(--blue)"><h3 style="color:var(--brand)">&#128196; Financial Statements</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Balance Sheet, P&L, Cash Flow</p></a>
+  <a href="/finreports/trialbalance/" class="card" style="text-decoration:none;border-left:3px solid var(--gold)"><h3 style="color:var(--brand)">&#9878; Ledgers &amp; Balances</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Trial Balance, General Ledger, COA</p></a>
+  {% endif %}
+  <a href="/finreports/araging/" class="card" style="text-decoration:none;border-left:3px solid #e67e22"><h3 style="color:var(--brand)">&#128179; AR / AP</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Receivables, payables, invoicing</p></a>
+  <a href="/finreports/banking/" class="card" style="text-decoration:none;border-left:3px solid #8e44ad"><h3 style="color:var(--brand)">&#9881; Operations</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Banking, expenses, inventory, tax</p></a>
+  <a href="/finreports/payroll/" class="card" style="text-decoration:none;border-left:3px solid #16a085"><h3 style="color:var(--brand)">&#128101; HR &amp; Payroll</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Employees, payslips, fixed assets</p></a>
+  {% if is_admin or is_manager %}
+  <a href="/finreports/companies/" class="card" style="text-decoration:none;border-left:3px solid var(--gold)"><h3 style="color:var(--brand)">&#127775; Enterprise</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Multi-entity, consolidation, RevRec</p></a>
+  {% endif %}
+  <a href="/finreports/data/" class="card" style="text-decoration:none;border-left:3px solid var(--accent2)"><h3 style="color:var(--accent)">&#10010; Data Entry</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Customers, orders, journals, invoices</p></a>
+  {% if is_admin %}
+  <a href="/finreports/admin-panel/" class="card" style="text-decoration:none;border-left:3px solid var(--red)"><h3 style="color:var(--red)">&#9881; Administration</h3><p style="color:var(--muted);font-size:.78rem;margin-top:4px">Users, audit trail, period lock</p></a>
+  {% endif %}
+</div>
+{% endblock %}

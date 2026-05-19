@@ -1,0 +1,6 @@
+{% extends "finreports/base.html" %}{% block title %}Audit Trail{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128270; Audit Trail</h2>
+<div class="scroll"><table class="data"><tr><th>ID</th><th>Action</th><th>Table</th><th>Record</th><th>Description</th><th>User</th><th>Timestamp</th></tr>
+{% for l in logs %}<tr><td>{{ l.id }}</td><td><span class="badge">{{ l.action }}</span></td><td>{{ l.table }}</td><td>{{ l.record }}</td><td>{{ l.desc }}</td><td>{{ l.user }}</td><td>{{ l.at }}</td></tr>{% endfor %}
+{% if not logs %}<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No audit logs yet.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

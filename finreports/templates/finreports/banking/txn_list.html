@@ -1,0 +1,12 @@
+{% extends "finreports/base.html" %}{% block title %}Transactions{% endblock %}
+{% block content %}<div class="card">
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">Bank Transactions</h2>
+<form method="post" action="/finreports/banking/{{ account_id }}/transactions/add/" style="display:flex;gap:8px;align-items:end">{% csrf_token %}
+<input type="date" name="txn_date" required style="width:130px"><input type="text" name="description" placeholder="Description" required style="width:180px">
+<input type="number" name="amount" step="0.01" placeholder="Amount" required style="width:120px">
+<select name="txn_type" style="width:100px"><option>credit</option><option>debit</option></select>
+<button class="btn btn-sm btn-success" type="submit">Add</button></form></div>
+<div class="scroll"><table class="data">
+<tr><th>Date</th><th>Description</th><th>Type</th><th class="r">Amount</th><th>Reconciled</th><th>Action</th></tr>
+{% for t in transactions %}<tr><td>{{ t.date }}</td><td>{{ t.desc }}</td><td>{{ t.type }}</td><td class="r">{{ t.amount }}</td><td>{% if t.reconciled %}✓{% else %}—{% endif %}</td><td>{% if not t.reconciled %}<a href="/finreports/banking/reconcile/{{ t.id }}/" class="btn btn-sm">Reconcile</a>{% endif %}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

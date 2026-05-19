@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Customers{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128101; Customers</h2><a href="/finreports/data/customers/new/" class="btn btn-success btn-sm">+ New Customer</a></div>
+<div class="scroll"><table class="data"><tr><th>Customer ID</th><th>Name</th><th>Action</th></tr>
+{% for c in customers %}<tr><td><a href="/finreports/data/customers/{{ c.id }}/">{{ c.id }}</a></td><td>{{ c.name }}</td><td><a href="/finreports/data/customers/{{ c.id }}/" class="btn btn-sm btn-outline">View 360°</a></td></tr>{% endfor %}
+</table></div></div>{% endblock %}

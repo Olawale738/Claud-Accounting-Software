@@ -1,0 +1,7 @@
+{% extends "finreports/base.html" %}{% block title %}Post AR Receipt{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Post AR Receipt</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Customer *</label><select name="customer_id" required>{% for c in customers %}<option value="{{ c.0 }}">{{ c.0 }} — {{ c.1 }}</option>{% endfor %}</select></div><div class="form-group"><label>Receipt Date *</label><input type="date" name="receipt_date" required></div></div>
+<div class="form-group"><label>Amount ({{ currency_symbol }}) *</label><input type="number" name="amount" step="0.01" required></div>
+<p style="font-size:.75rem;color:var(--muted);margin-bottom:12px">This will post: Dr Cash (100001) / Cr Trade Receivables (102001)</p>
+<button class="btn btn-success" type="submit">Post Receipt</button> <a href="/finreports/data/ar-receipts/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

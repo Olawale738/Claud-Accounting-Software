@@ -1,0 +1,14 @@
+{% extends "finreports/base.html" %}{% block title %}Notes to FS{% endblock %}
+{% block content %}<div class="card">
+<div class="rpt-header"><h2>Notes to the Financial Statements</h2><p>{{ app_name }} &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<h3 style="margin:16px 0 8px;color:var(--brand)">1. Basis of Preparation</h3>
+<p style="font-size:.82rem;color:#555;line-height:1.6">These financial statements are prepared in accordance with International Financial Reporting Standards (IFRS) as issued by the IASB. The functional currency is Nigerian Naira (₦).</p>
+<h3 style="margin:16px 0 8px;color:var(--brand)">2. Revenue (IFRS 15)</h3>
+<p style="font-size:.82rem;color:#555">Total revenue for the period: <strong>{{ revenue }}</strong>. Revenue is recognised when performance obligations are satisfied.</p>
+<h3 style="margin:16px 0 8px;color:var(--brand)">3. Trade Receivables (IFRS 9)</h3>
+<p style="font-size:.82rem;color:#555">Outstanding trade receivables: <strong>{{ ar_total }}</strong>. ECL provision applied per the simplified approach.</p>
+<h3 style="margin:16px 0 8px;color:var(--brand)">4. Employee Benefits (IAS 19)</h3>
+<p style="font-size:.82rem;color:#555">Total employee costs: <strong>{{ emp_cost }}</strong>. Includes salaries, pension contributions, and related taxes.</p>
+<h3 style="margin:16px 0 8px;color:var(--brand)">5. Foreign Currency (IAS 21)</h3>
+<p style="font-size:.82rem;color:#555">Transactions in foreign currencies are translated at the exchange rate on the date of the transaction. Monetary assets denominated in foreign currencies are retranslated at the closing rate.</p>
+</div>{% endblock %}

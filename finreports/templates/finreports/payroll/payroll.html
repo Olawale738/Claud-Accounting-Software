@@ -1,0 +1,13 @@
+{% extends "finreports/base.html" %}{% block title %}Payroll{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Payroll Summary (IAS 19)</h2><p>{{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/payroll/pdf/" class="btn btn-pdf btn-sm">⬇ Export PDF</a></div>
+<div class="kpi-grid">
+<div class="kpi"><div class="label">Headcount</div><div class="value">{{ headcount|default:0 }}</div></div>
+<div class="kpi"><div class="label">Total Gross Payroll</div><div class="value">{{ total_gross|default:"—" }}</div></div>
+</div>
+<div class="scroll"><table class="data">
+<tr><th>Employee ID</th><th>Name</th><th>Grade</th><th>Cost Centre</th><th class="r">Salary</th><th>Payslip</th></tr>
+{% for r in emp_rows %}<tr><td>{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.grade }}</td><td>{{ r.cc }}</td><td class="r">{{ r.salary }}</td><td><a href="/finreports/payroll/payslip/{{ r.id }}/" class="btn btn-sm btn-outline">View</a></td></tr>{% endfor %}
+</table></div></div>{% endblock %}

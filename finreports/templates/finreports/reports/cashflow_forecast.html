@@ -1,0 +1,7 @@
+{% extends "finreports/base.html" %}{% block title %}Cash Flow Forecast{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Cash Flow Forecast</h2>
+<div class="kpi-grid">
+<div class="kpi" style="border-left-color:var(--accent)"><div class="label">Expected Inflows (Open AR)</div><div class="value">{{ open_ar|default:"—" }}</div></div>
+<div class="kpi" style="border-left-color:var(--red)"><div class="label">Expected Outflows (Open AP)</div><div class="value">{{ open_ap|default:"—" }}</div></div>
+<div class="kpi" style="border-left-color:var(--brand)"><div class="label">Net Forecast</div><div class="value">{{ net_forecast|default:"—" }}</div></div>
+</div></div>{% endblock %}

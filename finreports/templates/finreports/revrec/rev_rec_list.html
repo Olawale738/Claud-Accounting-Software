@@ -1,0 +1,12 @@
+{% extends "finreports/base.html" %}{% block title %}Revenue Recognition{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">Revenue Recognition (IFRS 15)</h2>
+<form method="post" action="/finreports/revrec/new/" style="display:flex;gap:6px;align-items:end">{% csrf_token %}
+<input type="text" name="contract_name" placeholder="Contract name" required style="width:150px">
+<input type="text" name="customer_id" placeholder="Customer ID" required style="width:100px">
+<input type="number" name="total_value" step="0.01" placeholder="Value" required style="width:100px">
+<input type="date" name="start_date" required style="width:120px"><input type="date" name="end_date" required style="width:120px">
+<select name="method" style="width:130px"><option>straight-line</option><option>milestone</option><option>pct-complete</option></select>
+<button class="btn btn-sm btn-success">Add</button></form></div>
+<div class="scroll"><table class="data"><tr><th>Contract</th><th>Customer</th><th class="r">Value</th><th>Start</th><th>End</th><th>Method</th><th>Schedule</th></tr>
+{% for c in contracts %}<tr><td>{{ c.name }}</td><td>{{ c.customer }}</td><td class="r">{{ c.value }}</td><td>{{ c.start }}</td><td>{{ c.end }}</td><td>{{ c.method }}</td><td><a href="/finreports/revrec/{{ c.id }}/schedule/" class="btn btn-sm btn-outline">View</a></td></tr>{% endfor %}
+</table></div></div>{% endblock %}

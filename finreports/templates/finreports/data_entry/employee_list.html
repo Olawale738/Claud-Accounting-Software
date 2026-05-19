@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}Employees{% endblock %}
+{% block content %}<div class="card"><div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">Employee Register</h2><a href="/finreports/data/employees/new/" class="btn btn-success btn-sm">+ Add Employee</a></div>
+<div class="scroll"><table class="data"><tr><th>ID</th><th>Name</th><th>Grade</th></tr>
+{% for e in employees %}<tr><td>{{ e.id }}</td><td>{{ e.name }}</td><td>{{ e.grade }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}Smart Dashboard{% endblock %}
+{% block content %}
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#129504; Smart Dashboard — Alerts & Insights</h2>
+<div class="kpi-grid">
+<div class="kpi" style="border-left-color:var(--red)"><div class="label">Overdue AR (>30 days)</div><div class="value" style="color:var(--red)">{{ overdue_ar|default:0 }}</div></div>
+<div class="kpi" style="border-left-color:#d97706"><div class="label">Low Stock Items</div><div class="value" style="color:#d97706">{{ low_stock|default:0 }}</div></div>
+</div>
+<div class="card"><p style="color:var(--muted);font-size:.82rem">This dashboard highlights items requiring attention. Overdue receivables need follow-up, low stock items need reordering.</p></div>
+{% endblock %}

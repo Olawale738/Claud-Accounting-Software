@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Add Bank Account{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Add Bank Account</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Account Name *</label><input type="text" name="account_name" required></div><div class="form-group"><label>Bank Name *</label><input type="text" name="bank_name" required></div></div>
+<div class="form-row"><div class="form-group"><label>Account Number *</label><input type="text" name="account_number" required></div><div class="form-group"><label>Opening Balance</label><input type="number" name="balance" step="0.01" value="0"></div></div>
+<button class="btn btn-success" type="submit">Add Account</button> <a href="/finreports/banking/" class="btn btn-outline">Cancel</a>
+</form></div>{% endblock %}

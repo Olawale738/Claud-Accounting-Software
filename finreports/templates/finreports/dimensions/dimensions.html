@@ -1,0 +1,14 @@
+{% extends "finreports/base.html" %}{% block title %}Dimensions{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128208; Dimensional Reporting</h2>
+<div class="grid-2"><div>
+<h3 style="font-size:.88rem;color:var(--brand);margin-bottom:8px">Dimensions</h3>
+{% for d in dimensions %}<div class="tag" style="margin:2px">{{ d.name }}</div>{% endfor %}
+<form method="post" action="/finreports/dimensions/new/" style="display:flex;gap:6px;margin-top:8px">{% csrf_token %}<input type="text" name="dimension_name" placeholder="New dimension" required style="width:160px"><button class="btn btn-sm btn-success">Add</button></form>
+</div><div>
+<h3 style="font-size:.88rem;color:var(--brand);margin-bottom:8px">Values</h3>
+{% for v in values %}<div style="font-size:.78rem;padding:2px 0"><span class="tag">{{ v.dim }}</span> {{ v.name }}</div>{% endfor %}
+<form method="post" action="/finreports/dimensions/value/new/" style="display:flex;gap:6px;margin-top:8px">{% csrf_token %}
+<select name="dimension_id" style="width:120px">{% for d in dimensions %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select>
+<input type="text" name="value_name" placeholder="Value" required style="width:120px"><button class="btn btn-sm btn-success">Add</button></form>
+</div></div>
+<div style="margin-top:16px"><a href="/finreports/dimensions/report/" class="btn btn-outline">View Dimensional Report</a></div></div>{% endblock %}

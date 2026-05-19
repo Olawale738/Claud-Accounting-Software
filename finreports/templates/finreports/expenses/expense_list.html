@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Expenses{% endblock %}
+{% block content %}<div class="card">
+<div class="page-actions"><h2 style="font-size:1rem;color:var(--brand)">&#128179; Expense Management</h2><div><a href="/finreports/expenses/new/" class="btn btn-success btn-sm">+ New Expense</a> <a href="/finreports/receipts/" class="btn btn-outline btn-sm">📸 Upload Receipt</a></div></div>
+<div class="scroll"><table class="data">
+<tr><th>#</th><th>Date</th><th>Category</th><th>Description</th><th class="r">Amount</th><th>Status</th>{% if is_admin or is_manager %}<th>Action</th>{% endif %}</tr>
+{% for e in expenses %}<tr><td>{{ e.id }}</td><td>{{ e.date }}</td><td>{{ e.category }}</td><td>{{ e.desc }}</td><td class="r">{{ e.amount }}</td><td><span class="badge {{ e.status }}">{{ e.status }}</span></td>{% if is_admin or is_manager %}<td>{% if e.status == 'pending' %}<a href="/finreports/expenses/{{ e.id }}/approve/" class="btn btn-sm btn-success">Approve</a>{% endif %}</td>{% endif %}</tr>{% endfor %}
+{% if not expenses %}<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No expenses recorded.</td></tr>{% endif %}
+</table></div></div>{% endblock %}

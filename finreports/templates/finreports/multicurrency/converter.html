@@ -1,0 +1,8 @@
+{% extends "finreports/base.html" %}{% block title %}Currency Converter{% endblock %}
+{% block content %}<div class="card" style="max-width:500px;margin:20px auto"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#128178; Currency Converter</h2>
+<div class="form-row"><div class="form-group"><label>Amount</label><input type="number" id="cv_amt" value="1000" step="0.01"></div><div class="form-group"><label>From</label><select id="cv_from"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div></div>
+<div class="form-group"><label>To</label><select id="cv_to"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
+<button class="btn btn-success" onclick="convert()">Convert</button>
+<div id="cv_result" style="margin-top:16px;font-size:1.2rem;font-weight:700;color:var(--brand)"></div>
+<script>var R={NGN:1538,USD:1,GBP:0.79,EUR:0.92};function convert(){var a=parseFloat(document.getElementById('cv_amt').value),f=document.getElementById('cv_from').value,t=document.getElementById('cv_to').value;var usd=a/R[f];var result=usd*R[t];document.getElementById('cv_result').innerHTML='= '+{NGN:'₦',USD:'$',GBP:'£',EUR:'€'}[t]+result.toFixed(2)+' '+t;}</script>
+</div>{% endblock %}

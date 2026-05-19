@@ -1,0 +1,9 @@
+{% extends "finreports/base.html" %}{% block title %}Search{% endblock %}
+{% block content %}<div class="card">
+<h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Search Results for "{{ query }}"</h2>
+{% if customers %}<h3 style="font-size:.88rem;color:var(--brand);margin:12px 0 6px">Customers ({{ customers|length }})</h3>
+<table class="data"><tr><th>ID</th><th>Name</th></tr>{% for c in customers %}<tr><td><a href="/finreports/data/customers/{{ c.id }}/">{{ c.id }}</a></td><td>{{ c.name }}</td></tr>{% endfor %}</table>{% endif %}
+{% if employees %}<h3 style="font-size:.88rem;color:var(--brand);margin:12px 0 6px">Employees ({{ employees|length }})</h3>
+<table class="data"><tr><th>ID</th><th>Name</th></tr>{% for e in employees %}<tr><td>{{ e.id }}</td><td>{{ e.name }}</td></tr>{% endfor %}</table>{% endif %}
+{% if not customers and not employees %}<div class="empty-state"><div class="emoji">🔍</div><p>No results found for "{{ query }}".</p></div>{% endif %}
+</div>{% endblock %}

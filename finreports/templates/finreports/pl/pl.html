@@ -1,0 +1,17 @@
+{% extends "finreports/base.html" %}{% block title %}Profit & Loss{% endblock %}
+{% block content %}
+<div class="card">
+<div class="rpt-header"><h2>Statement of Profit or Loss (IAS 1)</h2><p>{{ app_name }} &bull; Period: {{ start }} to {{ end }} &bull; {{ currency_symbol }} {{ active_currency }}</p></div>
+<div class="page-actions"><a href="/finreports/pl/pdf/" class="btn btn-pdf btn-sm">⬇ Export PDF</a></div>
+<div class="scroll"><table class="data">
+<tr class="section"><td colspan="3">REVENUE</td></tr>
+<tr><th>Sub-Category</th><th>Profit Centre</th><th class="r">Amount</th></tr>
+{% for r in revenue_rows %}<tr><td>{{ r.sub_name }}</td><td>{{ r.profit_centre }}</td><td class="r">{{ r.amount }}</td></tr>{% endfor %}
+<tr class="total"><td colspan="2">Total Revenue</td><td class="r">{{ total_revenue }}</td></tr>
+<tr class="section"><td colspan="3">EXPENSES</td></tr>
+{% for e in expense_rows %}<tr><td>{{ e.sub_name }}</td><td>{{ e.profit_centre }}</td><td class="r">{{ e.amount }}</td></tr>{% endfor %}
+<tr class="total"><td colspan="2">Total Expenses</td><td class="r">{{ total_expenses }}</td></tr>
+<tr class="total" style="font-size:1rem"><td colspan="2">Operating Profit</td><td class="r" style="color:{% if profit_positive %}var(--accent){% else %}var(--red){% endif %}">{{ operating_profit }}</td></tr>
+</table></div>
+<div class="ifrs-note">Revenue recognised per IFRS 15. Operating segments per IFRS 8.</div>
+</div>{% endblock %}

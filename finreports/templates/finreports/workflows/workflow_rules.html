@@ -1,0 +1,10 @@
+{% extends "finreports/base.html" %}{% block title %}Workflows{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">&#9989; Approval Workflows</h2>
+{% if rules %}<table class="data"><tr><th>Document Type</th><th class="r">Threshold</th><th>Approver Role</th></tr>
+{% for r in rules %}<tr><td>{{ r.type }}</td><td class="r">{{ r.threshold }}</td><td>{{ r.role }}</td></tr>{% endfor %}</table>{% endif %}
+<h3 style="margin-top:16px;font-size:.88rem;color:var(--brand)">Add Rule</h3>
+<form method="post" action="/finreports/workflows/rule/new/" style="display:flex;gap:6px;margin-top:8px">{% csrf_token %}
+<select name="document_type"><option>AP Invoice</option><option>Expense</option><option>Journal Entry</option><option>Payroll</option></select>
+<input type="number" name="threshold_amount" step="0.01" placeholder="Threshold" required style="width:120px">
+<select name="approver_role"><option>Admin</option><option>Manager</option></select>
+<button class="btn btn-sm btn-success">Add Rule</button></form></div>{% endblock %}

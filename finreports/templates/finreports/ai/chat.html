@@ -1,0 +1,107 @@
+{% extends "finreports/base.html" %}
+{% block title %}AI Assistant — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container-fluid my-3">
+  <div class="row" style="height:calc(100vh - 120px);">
+    <div class="col-md-3 border-end p-2" style="overflow:auto;">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <strong>Conversations</strong>
+        <a class="btn btn-sm btn-outline-primary" href="/finreports/ai/">+ New</a>
+      </div>
+      <div class="list-group">
+        {% for c in conversations %}
+          <a class="list-group-item list-group-item-action small {% if c.id == conversation.id %}active{% endif %}"
+             href="/finreports/ai/{{ c.id }}/">
+            {{ c.title|truncatechars:40 }}
+            <div class="small text-muted">{{ c.updated_at|date:"Y-m-d H:i" }}</div>
+          </a>
+        {% empty %}
+          <p class="text-muted small">No conversations yet.</p>
+        {% endfor %}
+      </div>
+      <hr>
+      <div class="small">
+        <strong>Quick tools</strong>
+        <ul class="list-unstyled m-0">
+          <li><a href="/finreports/ai/journal/">🧾 Journal entry suggester</a></li>
+          <li><a href="/finreports/ai/anomaly-scan/">🔍 Anomaly scan</a></li>
+          <li><a href="/finreports/ai/pl-narrative/">📝 P&amp;L narrative</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-9 d-flex flex-column p-0">
+      <div id="chat-log" class="flex-grow-1 p-3" style="overflow:auto; background:#f7f8fa;">
+        {% for m in messages %}
+          <div class="mb-3 {% if m.role == 'user' %}text-end{% endif %}">
+            <div class="d-inline-block p-2 rounded {% if m.role == 'user' %}bg-primary text-white{% else %}bg-white border{% endif %}" style="max-width:75%;text-align:left;white-space:pre-wrap;">{{ m.content }}</div>
+            <div class="small text-muted">{{ m.role }} · {{ m.created_at|date:"H:i" }}</div>
+          </div>
+        {% empty %}
+          <div class="text-center text-muted mt-5">
+            <h5>Sage Pro AI Assistant</h5>
+            <p>Ask anything about IFRS, your accounts, or your ESG report. Try:</p>
+            <ul class="list-unstyled small">
+              <li>"Draft journal entries to record a $5,000 SaaS subscription with $400 VAT"</li>
+              <li>"Explain IFRS 15 revenue recognition for a 3-year licence with annual billing"</li>
+              <li>"What disclosures are required under IFRS S2 for a manufacturer?"</li>
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+
+      <form id="chat-form" class="d-flex p-2 border-top bg-white" onsubmit="return sendMessage(event)">
+        {% csrf_token %}
+        <input id="chat-input" class="form-control me-2" placeholder="Ask Sage Pro AI..." required>
+        <button class="btn btn-primary" id="chat-btn">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONV_ID = {{ conversation.id|default:"null" }};
+
+function escapeHTML(s) {
+  return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function appendMsg(role, content) {
+  const log = document.getElementById('chat-log');
+  const align = role === 'user' ? 'text-end' : '';
+  const bg    = role === 'user' ? 'bg-primary text-white' : 'bg-white border';
+  log.insertAdjacentHTML('beforeend', `
+    <div class="mb-3 ${align}">
+      <div class="d-inline-block p-2 rounded ${bg}" style="max-width:75%;text-align:left;white-space:pre-wrap;">${escapeHTML(content)}</div>
+      <div class="small text-muted">${role}</div>
+    </div>`);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return false;
+  appendMsg('user', text); input.value = '';
+  const btn = document.getElementById('chat-btn'); btn.disabled = true;
+
+  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  try {
+    const r = await fetch('/finreports/ai/send/', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','X-CSRFToken': csrf},
+      body: JSON.stringify({conversation_id: CONV_ID, message: text}),
+    });
+    const data = await r.json();
+    appendMsg('assistant', data.reply || data.error || 'No reply');
+    if (!CONV_ID && data.conversation_id) {
+      window.history.replaceState({}, '', '/finreports/ai/' + data.conversation_id + '/');
+    }
+  } catch (err) {
+    appendMsg('assistant', 'Error: ' + err);
+  } finally { btn.disabled = false; }
+  return false;
+}
+</script>
+{% endblock %}

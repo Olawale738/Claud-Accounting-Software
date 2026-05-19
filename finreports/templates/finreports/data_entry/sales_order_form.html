@@ -1,0 +1,5 @@
+{% extends "finreports/base.html" %}{% block title %}New Sales Order{% endblock %}
+{% block content %}<div class="card"><h2 style="font-size:1rem;color:var(--brand);margin-bottom:16px">Create Sales Order</h2>
+<form method="post">{% csrf_token %}
+<div class="form-row"><div class="form-group"><label>Customer *</label><select name="customer_id" required>{% for c in customers %}<option value="{{ c.0 }}">{{ c.0 }} — {{ c.1 }}</option>{% endfor %}</select></div><div class="form-group"><label>Order Date *</label><input type="date" name="order_date" required></div></div>
+<button class="btn btn-success" type="submit">Create Order</button> <a href="/finreports/data/sales-orders/" class="btn btn-outline">Cancel</a></form></div>{% endblock %}

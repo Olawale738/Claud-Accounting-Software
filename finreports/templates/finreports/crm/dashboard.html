@@ -1,0 +1,75 @@
+{% extends "finreports/base.html" %}
+{% block title %}CRM — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Customer Relationship Management</h2>
+    <div>
+      <a class="btn btn-primary btn-sm" href="/finreports/crm/leads/new/">+ New lead</a>
+      <a class="btn btn-success btn-sm" href="/finreports/crm/opportunities/new/">+ New opportunity</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Total leads</div><div class="h2 m-0">{{ lead_count }}</div>
+      <div class="small text-muted">{{ new_leads }} new · {{ qualified_leads }} qualified</div>
+    </div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Open pipeline</div>
+      <div class="h2 m-0">{{ pipeline_total|floatformat:0 }}</div>
+      <div class="small text-muted">Weighted: {{ weighted_pipeline|floatformat:0 }}</div>
+    </div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body text-success">
+      <div class="text-muted small">Won</div><div class="h2 m-0">{{ won_total|floatformat:0 }}</div>
+    </div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body text-danger">
+      <div class="text-muted small">Lost</div><div class="h2 m-0">{{ lost_total|floatformat:0 }}</div>
+    </div></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between">
+          <strong>Pipeline by stage</strong>
+          <a class="small" href="/finreports/crm/opportunities/">View all →</a>
+        </div>
+        <table class="table table-sm m-0">
+          <thead><tr><th>Stage</th><th class="text-end">Count</th><th class="text-end">Value</th></tr></thead>
+          <tbody>
+            {% for row in by_stage %}
+              <tr><td>{{ row.stage|title }}</td><td class="text-end">{{ row.c }}</td><td class="text-end">{{ row.v|floatformat:0 }}</td></tr>
+            {% empty %}
+              <tr><td colspan="3" class="text-center text-muted py-3">No opportunities yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between">
+          <strong>Recent leads</strong>
+          <a class="small" href="/finreports/crm/leads/">View all →</a>
+        </div>
+        <table class="table table-sm m-0">
+          <thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Value</th></tr></thead>
+          <tbody>
+            {% for l in recent_leads %}
+              <tr>
+                <td><a href="/finreports/crm/leads/{{ l.id }}/">{{ l.full_name }}</a></td>
+                <td>{{ l.company_name }}</td>
+                <td><span class="badge bg-secondary">{{ l.get_status_display }}</span></td>
+                <td>{{ l.estimated_value|floatformat:0 }} {{ l.currency }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-center text-muted py-3">No leads yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
